@@ -1,7 +1,7 @@
 project(
-  'io.oculusdesktop.initial-setup',
+  'com.oculusdesktop.initial-setup',
   'vala', 'c',
-  version: '8.0.1-oculus.2',
+  version: '8.0.1-oculus.3',
 )
 
 add_global_arguments('-DGETTEXT_PACKAGE="' + meson.project_name() + '"', language:'c')

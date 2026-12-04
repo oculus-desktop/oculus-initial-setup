@@ -6,4 +6,4 @@ Requisite=gnome-session-initialized.target
 PartOf=gnome-session-initialized.target
 Before=gnome-session-initialized.target
 
-Wants=io.oculusdesktop.initial-setup.compositor@wayland.service io.oculusdesktop.initial-setup.service
+Wants=com.oculusdesktop.initial-setup.compositor@wayland.service com.oculusdesktop.initial-setup.service

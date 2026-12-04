@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Based on upstream work by elementary, Inc. -->
 <component type="desktop-application">
-  <id>io.oculusdesktop.initial-setup</id>
-  <translation type="gettext">io.oculusdesktop.initial-setup</translation>
+  <id>com.oculusdesktop.initial-setup</id>
+  <translation type="gettext">com.oculusdesktop.initial-setup</translation>
   <metadata_license>CC0-1.0</metadata_license>
   <project_license>GPL-3.0+</project_license>
 
@@ -16,7 +16,7 @@
   <content_rating type="oars-1.1" />
 
   <provides>
-    <binary>io.oculusdesktop.initial-setup</binary>
+    <binary>com.oculusdesktop.initial-setup</binary>
   </provides>
 
   <url type="bugtracker">https://github.com/oculus-desktop/oculus-initial-setup/issues</url>

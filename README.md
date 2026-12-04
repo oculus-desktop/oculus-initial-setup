@@ -4,7 +4,7 @@ First-boot setup for [Oculus Desktop](https://oculusdesktop.com/), a downstream 
 [elementary/initial-setup](https://github.com/elementary/initial-setup) (`main`). Pages: language, keyboard layout,
 network, device name and user account. Accounts are created with **systemd-homed** (`homectl create`, LUKS home
 with subvolume/directory fallback) by the root helper `oculus-initial-setup-apply`, started through pkexec
-(polkit action `io.oculusdesktop.initial-setup.apply`); it also writes the locale and keyboard defaults and the
+(polkit action `com.oculusdesktop.initial-setup.apply`); it also writes the locale and keyboard defaults and the
 `/var/lib/oculus/initial-setup.done` stamp.
 
 The setup session (`session/`) is a gnome-session + gala (`GALA_SESSION_TYPE=installer`) session meant to be run

@@ -1,8 +1,8 @@
 [Desktop Entry]
 Name=Set up Oculus Desktop
 Comment=Set up the system
-Exec=io.oculusdesktop.initial-setup
-Icon=io.oculusdesktop.initial-setup
+Exec=com.oculusdesktop.initial-setup
+Icon=com.oculusdesktop.initial-setup
 Terminal=false
 Type=Application
 StartupNotify=true

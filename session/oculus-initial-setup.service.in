@@ -4,7 +4,7 @@ After=gnome-session-initialized.target
 
 [Service]
 Type=exec
-ExecStart=@bindir@/io.oculusdesktop.initial-setup
+ExecStart=@bindir@/com.oculusdesktop.initial-setup
 # Once setup is finished (or fails) the session ends and greetd shows the greeter or retries setup.
 Restart=no
 Slice=session.slice

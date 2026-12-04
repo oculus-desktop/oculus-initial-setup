@@ -6,7 +6,7 @@ polkit.addRule(function(action, subject) {
     }
 
     switch (action.id) {
-        case "io.oculusdesktop.initial-setup.apply":
+        case "com.oculusdesktop.initial-setup.apply":
         case "org.freedesktop.hostname1.set-hostname":
         case "org.freedesktop.hostname1.set-static-hostname":
             return polkit.Result.YES;

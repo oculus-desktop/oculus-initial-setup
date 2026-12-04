@@ -3,7 +3,7 @@
 # SPDX-FileCopyrightText: 2026 Oculus Desktop Project
 """Privileged half of Oculus Desktop initial setup.
 
-Started through pkexec (polkit action io.oculusdesktop.initial-setup.apply). Reads one JSON request on
+Started through pkexec (polkit action com.oculusdesktop.initial-setup.apply). Reads one JSON request on
 stdin, creates the user with systemd-homed, writes the system locale/keyboard defaults and marks the
 setup as done. Nothing from the request is ever put on a command line or logged.
 """
