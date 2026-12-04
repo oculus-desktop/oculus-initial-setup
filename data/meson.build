@@ -17,6 +17,17 @@ i18n.merge_file(
 )
 
 install_data(
+    meson.project_name() + '.policy',
+    install_dir: join_paths(get_option('datadir'), 'polkit-1', 'actions')
+)
+
+install_data(
+    '../helper/oculus-initial-setup-apply',
+    install_dir: get_option('libexecdir'),
+    install_mode: 'rwxr-xr-x'
+)
+
+install_data(
     meson.project_name() + '.rules',
     install_dir: join_paths(get_option('datadir'), 'polkit-1', 'rules.d')
 )

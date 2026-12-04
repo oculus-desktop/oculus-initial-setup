@@ -1,0 +1,9 @@
+[Unit]
+Description=Oculus Desktop Initial Setup
+DefaultDependencies=no
+
+Requisite=gnome-session-initialized.target
+PartOf=gnome-session-initialized.target
+Before=gnome-session-initialized.target
+
+Wants=io.oculusdesktop.initial-setup.compositor@wayland.service io.oculusdesktop.initial-setup.service

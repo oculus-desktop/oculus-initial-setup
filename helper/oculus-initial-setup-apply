@@ -1,0 +1,117 @@
+#!/usr/bin/python3
+# SPDX-License-Identifier: GPL-3.0-or-later
+# SPDX-FileCopyrightText: 2026 Oculus Desktop Project
+"""Privileged half of Oculus Desktop initial setup.
+
+Started through pkexec (polkit action io.oculusdesktop.initial-setup.apply). Reads one JSON request on
+stdin, creates the user with systemd-homed, writes the system locale/keyboard defaults and marks the
+setup as done. Nothing from the request is ever put on a command line or logged.
+"""
+import json
+import os
+import re
+import subprocess
+import sys
+
+STAMP_DIR = "/var/lib/oculus"
+STAMP = STAMP_DIR + "/initial-setup.done"
+USERNAME_RE = re.compile(r"^[a-z][-a-z0-9_]{0,30}$")
+LOCALE_RE = re.compile(r"^[A-Za-z0-9_.@-]{1,64}$")
+LAYOUT_RE = re.compile(r"^[a-z0-9_]+(\+[A-Za-z0-9_]+)?$")
+RESERVED = {"root", "daemon", "bin", "sys", "nobody", "greetd", "oculus-setup", "liveuser"}
+# Tried in order: an encrypted LUKS home first, then plain btrfs subvolume / directory.
+STORAGES = ["luks", "subvolume", "directory"]
+
+
+def fail(message):
+    print(message, file=sys.stderr)
+    sys.exit(1)
+
+
+def read_request():
+    try:
+        request = json.load(sys.stdin)
+    except ValueError:
+        fail("invalid request")
+
+    user = request.get("userName", "")
+    real = request.get("realName", "")
+    password = request.get("password", "")
+    locale = request.get("locale", "")
+    layouts = request.get("keyboardLayouts", [])
+
+    if not USERNAME_RE.match(user) or user in RESERVED:
+        fail("invalid user name")
+    if not real or len(real) > 128 or any(ord(c) < 32 for c in real) or ":" in real:
+        fail("invalid real name")
+    if not password or len(password) > 512:
+        fail("invalid password")
+    if locale and not LOCALE_RE.match(locale):
+        fail("invalid locale")
+    if not isinstance(layouts, list) or not all(isinstance(l, str) and LAYOUT_RE.match(l) for l in layouts):
+        fail("invalid keyboard layouts")
+
+    return user, real, password, locale, layouts, bool(request.get("leftHanded", False))
+
+
+def create_home(user, real, password, locale):
+    env = dict(os.environ, NEWPASSWORD=password)
+    last_error = ""
+    for storage in STORAGES:
+        command = ["homectl", "create", user, "--real-name=" + real, "--member-of=wheel",
+                   "--storage=" + storage, "--shell=/bin/bash"]
+        if locale:
+            command.append("--language=" + locale)
+        result = subprocess.run(command, env=env, capture_output=True, text=True)
+        if result.returncode == 0:
+            return
+        last_error = result.stderr.strip()
+        # Clean up a half created record before trying the next storage backend
+        subprocess.run(["homectl", "remove", user], capture_output=True)
+    fail("homectl create failed: " + last_error)
+
+
+def write_system_defaults(locale, layouts, left_handed):
+    if locale:
+        with open("/etc/locale.conf", "w") as handle:
+            handle.write("LANG=%s\n" % locale)
+
+    if layouts:
+        primary = layouts[-1].split("+")
+        vconsole = "KEYMAP=%s\nXKBLAYOUT=%s\n" % (primary[0], primary[0])
+        if len(primary) > 1:
+            vconsole += "XKBVARIANT=%s\n" % primary[1]
+        with open("/etc/vconsole.conf", "w") as handle:
+            handle.write(vconsole)
+
+    # Pantheon reads keyboard and mouse settings from dconf; seed the system defaults for the new user
+    lines = []
+    if layouts:
+        sources = ", ".join("('xkb', '%s')" % layout for layout in layouts)
+        lines += ["[org/gnome/desktop/input-sources]", "sources=[%s]" % sources, ""]
+    if left_handed:
+        lines += ["[org/gnome/desktop/peripherals/mouse]", "left-handed=true", ""]
+    if lines:
+        os.makedirs("/etc/dconf/db/local.d", exist_ok=True)
+        with open("/etc/dconf/db/local.d/20-oculus-initial-setup", "w") as handle:
+            handle.write("\n".join(lines))
+        subprocess.run(["dconf", "update"], capture_output=True)
+
+
+def main():
+    if os.geteuid() != 0:
+        fail("must run as root through pkexec")
+    if os.path.exists(STAMP):
+        fail("initial setup was already completed")
+
+    user, real, password, locale, layouts, left_handed = read_request()
+    create_home(user, real, password, locale)
+    write_system_defaults(locale, layouts, left_handed)
+
+    os.makedirs(STAMP_DIR, exist_ok=True)
+    with open(STAMP, "w") as handle:
+        handle.write("done\n")
+
+
+if __name__ == "__main__":
+    main()

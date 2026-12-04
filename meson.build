@@ -1,7 +1,7 @@
 project(
-  'io.elementary.initial-setup',
+  'io.oculusdesktop.initial-setup',
   'vala', 'c',
-  version: '8.0.1',
+  version: '8.0.1-oculus.1',
 )
 
 add_global_arguments('-DGETTEXT_PACKAGE="' + meson.project_name() + '"', language:'c')
@@ -11,7 +11,6 @@ add_project_arguments(['--vapidir', join_paths(meson.current_source_dir(), 'vapi
 gnome = import('gnome')
 i18n = import('i18n')
 
-accountservice_dep = dependency('accountsservice')
 gee_dep = dependency('gee-0.8')
 glib_dep = dependency('glib-2.0', version: '>=2.74')
 gobject_dep = dependency('gobject-2.0')
@@ -27,9 +26,9 @@ posix_dep = meson.get_compiler('vala').find_library('posix')
 pwquality_dep = dependency('pwquality')
 xkbregistry_dep = dependency('xkbregistry')
 x11_dep = dependency('x11')
+systemd_dep = dependency('systemd')
 
 dependencies = [
-    accountservice_dep,
     gee_dep,
     glib_dep,
     gobject_dep,
@@ -50,3 +49,4 @@ dependencies = [
 subdir('po')
 subdir('src')
 subdir('data')
+subdir('session')

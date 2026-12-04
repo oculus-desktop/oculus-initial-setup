@@ -1,0 +1,6 @@
+[Desktop Entry]
+Name=Oculus Desktop Initial Setup
+Comment=First boot setup session
+Exec=gnome-session --session=oculus-initial-setup
+DesktopNames=OculusInitialSetup
+Type=Application

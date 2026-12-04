@@ -1,18 +1,14 @@
+// The first-boot setup session runs as the dedicated, locked-down `oculus-setup` system user. It may only
+// run the setup helper and name the machine; the helper itself refuses to run once setup is done.
 polkit.addRule(function(action, subject) {
-
-    // User must be lightdm and local and active.
-
-    if (subject.user != "lightdm" || ! (subject.local && subject.active)) {
+    if (subject.user != "oculus-setup" || !subject.local) {
         return polkit.Result.NOT_HANDLED;
     }
 
-    // Permit the following actions.
-
     switch (action.id) {
+        case "io.oculusdesktop.initial-setup.apply":
         case "org.freedesktop.hostname1.set-hostname":
         case "org.freedesktop.hostname1.set-static-hostname":
-        case "org.freedesktop.accounts.user-administration":
-        case "io.elementary.pantheon.AccountsService.ModifyAny":
             return polkit.Result.YES;
         default:
             return polkit.Result.NOT_HANDLED;

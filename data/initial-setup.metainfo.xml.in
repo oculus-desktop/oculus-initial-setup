@@ -1,119 +1,39 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Copyright 2019–2023 elementary, Inc. <contact@elementary.io> -->
+<!-- Based on upstream work by elementary, Inc. -->
 <component type="desktop-application">
-  <id>io.elementary.initial-setup</id>
-  <translation type="gettext">io.elementary.initial-setup</translation>
+  <id>io.oculusdesktop.initial-setup</id>
+  <translation type="gettext">io.oculusdesktop.initial-setup</translation>
   <metadata_license>CC0-1.0</metadata_license>
   <project_license>GPL-3.0+</project_license>
-  <compulsory_for_desktop>Pantheon</compulsory_for_desktop>
 
   <name>Initial Setup</name>
-  <summary>Set up elementary OS</summary>
+  <summary>Set up Oculus Desktop</summary>
   <description>
-    <p>Assists with essential tasks before a fresh install is usable, like choosing a language and creating a user account.</p>
+    <p>Runs the first time Oculus Desktop starts after installation: choose a language and keyboard layout, name the device and create your user account with a systemd-homed home directory.</p>
+    <p>Based on upstream work by elementary, Inc.</p>
   </description>
-
-  <screenshots>
-    <screenshot>
-      <image>https://raw.githubusercontent.com/elementary/initial-setup/8.0.0/data/screenshot-language.png</image>
-    </screenshot>
-    <screenshot>
-      <image>https://raw.githubusercontent.com/elementary/initial-setup/8.0.0/data/screenshot-keyboard.png</image>
-    </screenshot>
-    <screenshot type="default">
-      <image>https://raw.githubusercontent.com/elementary/initial-setup/8.0.0/data/screenshot-user.png</image>
-    </screenshot>
-  </screenshots>
 
   <content_rating type="oars-1.1" />
 
   <provides>
-    <binary>io.elementary.initial-setup</binary>
+    <binary>io.oculusdesktop.initial-setup</binary>
   </provides>
 
-  <url type="bugtracker">https://github.com/elementary/initial-setup/issues</url>
-  <url type="donation">https://elementary.io/get-involved#funding</url>
-  <url type="help">https://github.com/elementary/initial-setup/discussions/categories/q-a</url>
-  <url type="homepage">https://elementary.io/</url>
-  <url type="translate">https://l10n.elementary.io/engage/installer</url>
+  <url type="bugtracker">https://github.com/oculus-desktop/oculus-initial-setup/issues</url>
+  <url type="help">https://oculusdesktop.com/help</url>
+  <url type="homepage">https://oculusdesktop.com/</url>
+  <url type="vcs-browser">https://github.com/oculus-desktop/oculus-initial-setup</url>
 
-  <developer id="org.elementaryos">
-    <name>elementary, Inc.</name>
+  <developer id="com.oculusdesktop">
+    <name>Oculus Desktop Project</name>
   </developer>
-  <project_group>elementary</project_group>
-  <update_contact>contact_at_elementary.io</update_contact>
+  <project_group>Oculus Desktop</project_group>
 
   <releases>
-    <release version="8.0.1" date="2025-08-19" urgency="medium">
+    <release version="8.0.1-oculus.1" date="2026-12-04" urgency="medium">
       <description>
-        <p>Improvements:</p>
-        <ul>
-          <li>Updated translations</li>
-        </ul>
-      </description>
-      <issues>
-        <issue url="https://github.com/elementary/initial-setup/issues/124">Dashes not allowed in username during installation</issue>
-      </issues>
-    </release>
-
-    <release version="8.0.0" date="2024-07-26" urgency="medium">
-      <description>
-        <p>Improvements:</p>
-        <ul>
-          <li>Improve screen reader labels for entries, pages, and buttons</li>
-          <li>Improve keyboard navigation</li>
-          <li>Updated translations</li>
-        </ul>
-      </description>
-      <issues>
-        <issue url="https://github.com/elementary/initial-setup/issues/183">Entry on user page isn't activating default</issue>
-      </issues>
-    </release>
-
-    <release version="6.3.0" date="2023-08-08" urgency="medium">
-      <description>
-        <p>Improvements:</p>
-        <ul>
-          <li>Automatically prompt for screen reader after a timeout</li>
-          <li>Updated translations</li>
-        </ul>
+        <p>Create accounts with systemd-homed instead of AccountsService.</p>
       </description>
     </release>
-
-    <release version="6.2.2" date="2022-12-07" urgency="medium">
-      <description>
-        <p>Improvements:</p>
-        <ul>
-          <li>Use larger icons in views</li>
-          <li>Make window resizable</li>
-          <li>Show keyboard layouts in a separate window</li>
-          <li>Allow hyphens in device names</li>
-          <li>Updated translations</li>
-        </ul>
-      </description>
-    </release>
-
-    <release version="6.2.1" date="2022-10-20" urgency="medium">
-      <description>
-        <p>Improvements:</p>
-        <ul>
-          <li>Updated translations</li>
-        </ul>
-      </description>
-    </release>
-
-    <release version="6.2.0" date="2022-05-09" urgency="medium">
-      <description>
-        <p>Improvements:</p>
-        <ul>
-          <li>Offer to switch to right-click primary mouse button</li>
-          <li>Suggest connecting to a network</li>
-          <li>Updated translations</li>
-        </ul>
-      </description>
-    </release>
-
-    <release version="6.1.1" date="2021-08-26" urgency="medium" />
-    <release version="6.1.0" date="2021-08-25" urgency="medium" />
   </releases>
 </component>

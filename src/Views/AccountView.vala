@@ -4,36 +4,7 @@
  */
 
 public class Installer.AccountView : AbstractInstallerView {
-    private Act.UserManager _user_manager = null;
-    private Act.UserManager user_manager {
-        get {
-            if (_user_manager != null && _user_manager.is_loaded) {
-                return _user_manager;
-            }
-
-            _user_manager = Act.UserManager.get_default ();
-            return _user_manager;
-        }
-    }
-
     private Utils.HostnameInterface? hostname_iface = null;
-
-    private Polkit.Permission? _permission = null;
-    private Polkit.Permission? permission {
-        get {
-            if (_permission != null) {
-                return _permission;
-            }
-
-            try {
-                _permission = new Polkit.Permission.sync ("org.freedesktop.accounts.user-administration", new Polkit.UnixProcess (Posix.getpid ()));
-            } catch (Error e) {
-                critical (e.message);
-            }
-
-            return _permission;
-        }
-    }
 
     private ErrorRevealer confirm_entry_revealer;
     private ErrorRevealer pw_error_revealer;
@@ -338,43 +309,81 @@ public class Installer.AccountView : AbstractInstallerView {
             return;
         }
 
-        var created_user = yield create_new_user ();
-        if (created_user == null) {
+        if (!yield create_user ()) {
             return;
         }
 
-        created_user.set_password (pw_entry.text, "");
-        yield set_accounts_service_settings (created_user);
-        yield set_locale (created_user);
         Application.get_default ().quit ();
     }
 
-    private async Act.User? create_new_user () {
-        Act.User? created_user = null;
-        if (permission != null && permission.allowed) {
-            try {
-                created_user = yield user_manager.create_user_async (username_entry.text, realname_entry.text, Act.UserAccountType.ADMINISTRATOR, null);
-                return created_user;
-            } catch (Error e) {
-                if (created_user != null) {
-                    try {
-                        yield user_manager.delete_user_async (created_user, true, null);
-                    } catch (Error e) {
-                        critical ("Unable to clean up failed user: %s", e.message);
-                    }
-                }
+    /**
+     * Account creation, locale, keyboard and mouse defaults need root: they are done by a small
+     * audited helper started through pkexec (polkit action io.oculusdesktop.initial-setup.apply). It
+     * creates the user with systemd-homed and reads its request as JSON on stdin so the password never
+     * appears in a command line or environment of this process.
+     */
+    private async bool create_user () {
+        unowned var configuration = Configuration.get_default ();
 
+        string? locale = null;
+        bool success = yield LocaleHelper.language2locale (configuration.lang, out locale);
+        if (!success || locale == null || locale == "") {
+            warning ("Falling back to the unconverted language as the user's locale");
+            locale = configuration.lang;
+        }
+
+        string[] layouts = {};
+        var layout_array = configuration.keyboard_layout.to_accountsservice_array ();
+        if (configuration.keyboard_variant != null) {
+            layout_array = configuration.keyboard_variant.to_accountsservice_array ();
+        }
+
+        foreach (unowned var layout in layout_array) {
+            layouts += layout.name;
+        }
+
+        var builder = new Json.Builder ();
+        builder.begin_object ();
+        builder.set_member_name ("userName").add_string_value (username_entry.text);
+        builder.set_member_name ("realName").add_string_value (realname_entry.text);
+        builder.set_member_name ("password").add_string_value (pw_entry.text);
+        builder.set_member_name ("locale").add_string_value (locale);
+        builder.set_member_name ("keyboardLayouts").begin_array ();
+        foreach (unowned var layout in layouts) {
+            builder.add_string_value (layout);
+        }
+        builder.end_array ();
+        builder.set_member_name ("leftHanded").add_boolean_value (configuration.left_handed);
+        builder.end_object ();
+
+        var generator = new Json.Generator ();
+        generator.root = builder.get_root ();
+        string request = generator.to_data (null);
+
+        try {
+            var process = new Subprocess (
+                SubprocessFlags.STDIN_PIPE | SubprocessFlags.STDOUT_PIPE | SubprocessFlags.STDERR_MERGE,
+                "pkexec", "/usr/libexec/oculus-initial-setup-apply"
+            );
+
+            string? output = null;
+            yield process.communicate_utf8_async (request, null, out output, null);
+            if (!process.get_successful ()) {
                 show_account_creation_error (
                     _("Creating an account for “%s” failed").printf (username_entry.text),
-                    e.message
+                    output
                 );
-
-                return null;
+                return false;
             }
-        } else {
-            show_account_creation_error (_("Couldn't get permission to create an account for “%s”").printf (username_entry.text));
-            return null;
+        } catch (Error e) {
+            show_account_creation_error (
+                _("Creating an account for “%s” failed").printf (username_entry.text),
+                e.message
+            );
+            return false;
         }
+
+        return true;
     }
 
     const int MAX_TRIES = 10;
@@ -396,47 +405,6 @@ public class Installer.AccountView : AbstractInstallerView {
         }
 
         return true;
-    }
-
-    private async void set_locale (Act.User? created_user) {
-        string lang = Configuration.get_default ().lang;
-        string? locale = null;
-        bool success = yield LocaleHelper.language2locale (lang, out locale);
-
-        if (!success || locale == null || locale == "") {
-            warning ("Falling back to setting unconverted language as user's locale, may result in incorrect language");
-            created_user.set_language (lang);
-        } else {
-            created_user.set_language (locale);
-        }
-    }
-
-    private async void set_accounts_service_settings (Act.User? created_user) {
-        AccountsService accounts_service = null;
-
-        try {
-            var act_service = yield GLib.Bus.get_proxy<FDO.Accounts> (GLib.BusType.SYSTEM,
-                                                                      "org.freedesktop.Accounts",
-                                                                      "/org/freedesktop/Accounts");
-            var user_path = act_service.find_user_by_name (created_user.user_name);
-
-            accounts_service = yield GLib.Bus.get_proxy (GLib.BusType.SYSTEM,
-                                                        "org.freedesktop.Accounts",
-                                                        user_path,
-                                                        GLib.DBusProxyFlags.GET_INVALIDATED_PROPERTIES);
-        } catch (Error e) {
-            warning ("Unable to get AccountsService proxy, settings on new user may be incorrect: %s", e.message);
-        }
-
-        if (accounts_service != null) {
-            var layouts = Configuration.get_default ().keyboard_layout.to_accountsservice_array ();
-            if (Configuration.get_default ().keyboard_variant != null) {
-                layouts = Configuration.get_default ().keyboard_variant.to_accountsservice_array ();
-            }
-
-            accounts_service.keyboard_layouts = layouts;
-            accounts_service.left_handed = Configuration.get_default ().left_handed;
-        }
     }
 
     private void show_hostname_setup_error (string primary_text, string? error_message = null) {
@@ -479,12 +447,8 @@ public class Installer.AccountView : AbstractInstallerView {
     }
 
     private bool is_taken_username (string username) {
-        foreach (unowned Act.User user in user_manager.list_users ()) {
-            if (user.get_user_name () == username) {
-                return true;
-            }
-        }
-        return false;
+        // nss-systemd makes systemd-homed users resolvable here as well
+        return Posix.getpwnam (username) != null;
     }
 
     private bool is_valid_username (string username) {

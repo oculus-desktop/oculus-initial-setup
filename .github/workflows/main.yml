@@ -2,40 +2,58 @@ name: CI
 
 on:
   pull_request:
-    types:
-      - opened
-      - reopened
-      - synchronize
+  push:
+    branches: [main]
+  workflow_dispatch:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
-
-    strategy:
-      fail-fast: false
-      matrix:
-        version: [stable, unstable, development-target]
+    runs-on: ubuntu-24.04
     container:
-      image: ghcr.io/elementary/docker:${{ matrix.version }}
-
+      image: quay.io/fedora/fedora:45
+      options: --privileged
     steps:
-      - uses: actions/checkout@v7
-      - name: Install Dependencies
+      - uses: actions/checkout@v4
+
+      - name: Install Pantheon repo (granite-7, pantheon-wayland)
         run: |
-          apt update
-          apt install -y desktop-file-utils gettext meson libaccountsservice-dev libgtk-4-dev libgee-0.8-dev libgranite-7-dev libadwaita-1-dev libxkbregistry-dev libjson-glib-dev libpantheon-wayland-1-dev libpolkit-gobject-1-dev libpwquality-dev valac
-      - name: Build
+          dnf -y install skopeo
+          skopeo copy docker://ghcr.io/oculus-desktop/pantheon-repo:latest dir:/tmp/pantheon-repo
+          mkdir -p /localrepo
+          for layer in /tmp/pantheon-repo/*; do tar -xf "$layer" -C /localrepo 2>/dev/null || true; done
+          printf '[oculus-pantheon]\nname=Oculus Pantheon\nbaseurl=file:///localrepo/repo\nenabled=1\ngpgcheck=0\n' > /etc/yum.repos.d/oculus-pantheon.repo
+
+      - name: Install build dependencies
         run: |
-          meson build
+          dnf -y install meson ninja-build vala gcc gettext desktop-file-utils libappstream-glib python3 \
+            pkgconfig'(gtk4)' pkgconfig'(gtk4-wayland)' pkgconfig'(gtk4-x11)' pkgconfig'(gee-0.8)' \
+            pkgconfig'(granite-7)' pkgconfig'(libadwaita-1)' pkgconfig'(json-glib-1.0)' \
+            pkgconfig'(polkit-gobject-1)' pkgconfig'(xkbregistry)' pkgconfig'(pwquality)' \
+            pkgconfig'(pantheon-wayland-1)' pkgconfig'(systemd)' pkgconfig'(x11)' iso-codes-devel
+
+      - name: Build and test
+        run: |
+          meson setup build --prefix=/usr
           ninja -C build
+          ninja -C build test
+          python3 -m py_compile helper/oculus-initial-setup-apply
 
-  lint:
-    runs-on: ubuntu-latest
-
-    container:
-      image: valalang/lint
-
+  dispatch:
+    needs: build
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v7
-      - name: Lint
-        run: io.elementary.vala-lint -d .
+      - uses: actions/create-github-app-token@v1
+        id: app
+        with:
+          app-id: ${{ secrets.OCULUS_APP_ID }}
+          private-key: ${{ secrets.OCULUS_APP_PRIVATE_KEY }}
+          owner: oculus-desktop
+          repositories: packages
+      - name: Notify packages
+        env:
+          GH_TOKEN: ${{ steps.app.outputs.token }}
+        run: |
+          gh api repos/oculus-desktop/packages/dispatches \
+            -f event_type=upstream-fork-updated \
+            -F 'client_payload[repo]=oculus-initial-setup'
