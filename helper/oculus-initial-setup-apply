@@ -112,6 +112,10 @@ def main():
     with open(STAMP, "w") as handle:
         handle.write("done\n")
 
+    # Hand the screen over: greetd re-reads its configuration on start and now shows the greeter.
+    # --no-block: this process lives in the setup session that the restart ends.
+    subprocess.run(["systemctl", "--no-block", "restart", "greetd.service"], capture_output=True)
+
 
 if __name__ == "__main__":
     main()

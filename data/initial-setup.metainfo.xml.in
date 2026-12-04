@@ -30,7 +30,7 @@
   <project_group>Oculus Desktop</project_group>
 
   <releases>
-    <release version="8.0.1-oculus.1" date="2026-12-04" urgency="medium">
+    <release version="8.0.1-oculus.2" date="2026-12-04" urgency="medium">
       <description>
         <p>Create accounts with systemd-homed instead of AccountsService.</p>
       </description>
