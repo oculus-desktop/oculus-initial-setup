@@ -91,6 +91,15 @@ def label_home(user, password):
         subprocess.run(["homectl", "deactivate", user], capture_output=True)
 
 
+def allocate_subids(user):
+    """Give the new user subuid/subgid ranges.
+
+    systemd-homed users have no /etc/passwd entry, so nothing allocates the ranges rootless podman (and Toolbox)
+    needs. The image ships the script that does it (it also repairs existing users at login). Best effort.
+    """
+    subprocess.run(["/usr/libexec/oculus-subids", user], capture_output=True)
+
+
 def register_with_accountsservice(user):
     """Make the greeter list the new user.
 
@@ -146,6 +155,7 @@ def main():
     user, real, password, locale, layouts, left_handed = read_request()
     create_home(user, real, password, locale)
     label_home(user, password)
+    allocate_subids(user)
     register_with_accountsservice(user)
     write_system_defaults(locale, layouts, left_handed)
 
