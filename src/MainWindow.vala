@@ -24,6 +24,7 @@ public class Installer.MainWindow : Gtk.Window, PantheonWayland.ExtendedBehavior
     private LanguageView language_view;
     private KeyboardLayoutView keyboard_layout_view;
     private NetworkView network_view;
+    private NvidiaView nvidia_view;
     private uint orca_timeout_id = 0;
 
     construct {
@@ -114,10 +115,24 @@ public class Installer.MainWindow : Gtk.Window, PantheonWayland.ExtendedBehavior
 
             navigationview.push (network_view);
 
-            network_view.next_step.connect (load_account_view);
+            network_view.next_step.connect (load_nvidia_view);
         } else {
-            load_account_view ();
+            load_nvidia_view ();
         }
+    }
+
+    // NVIDIA graphics on a Secure Boot machine need a one-time approval at the next restart: tell the user now
+    private void load_nvidia_view () {
+        if (!NvidiaView.needed ()) {
+            load_account_view ();
+            return;
+        }
+
+        nvidia_view = new NvidiaView ();
+
+        navigationview.push (nvidia_view);
+
+        nvidia_view.next_step.connect (load_account_view);
     }
 
     private void load_account_view () {

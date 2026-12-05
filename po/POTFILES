@@ -10,4 +10,5 @@ src/Views/AccountView.vala
 src/Views/KeyboardLayoutView.vala
 src/Views/LanguageView.vala
 src/Views/NetworkView.vala
+src/Views/NvidiaView.vala
 src/Widgets/VariantWidget.vala

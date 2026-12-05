@@ -13,6 +13,7 @@ vala_files = [
     'Views/KeyboardLayoutView.vala',
     'Views/LanguageView.vala',
     'Views/NetworkView.vala',
+    'Views/NvidiaView.vala',
     'Widgets/VariantWidget.vala'
 ]
 
