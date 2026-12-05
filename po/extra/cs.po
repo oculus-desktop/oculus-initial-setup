@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-01-24 22:32+0000\n"
+"POT-Creation-Date: 2026-12-05 20:47+0000\n"
 "PO-Revision-Date: 2024-09-19 07:21+0000\n"
 "Last-Translator: hnklp <hynek.puta@seznam.cz>\n"
 "Language-Team: Czech <https://l10n.elementary.io/projects/installer/initial-"
@@ -13,80 +13,52 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;\n"
 "X-Generator: Weblate 5.6.2\n"
 
-#: data/initial-setup.desktop.in:3 data/initial-setup.metainfo.xml.in:11
-msgid "Set up elementary OS"
-msgstr "Nastavit elementary OS"
+#: data/initial-setup.desktop.in:2 data/initial-setup.metainfo.xml.in:10
+msgid "Set up Oculus Desktop"
+msgstr ""
 
-#: data/initial-setup.desktop.in:4
+#: data/initial-setup.desktop.in:3
 msgid "Set up the system"
 msgstr "Nastavit systém"
 
-#: data/initial-setup.metainfo.xml.in:10
+#: data/initial-setup.metainfo.xml.in:9
 msgid "Initial Setup"
 msgstr "Prvotní nastavení"
 
-#: data/initial-setup.metainfo.xml.in:13
+#: data/initial-setup.metainfo.xml.in:12
 msgid ""
-"Assists with essential tasks before a fresh install is usable, like choosing "
-"a language and creating a user account."
-msgstr ""
-"Pomáhá s nezbytnými úkony k tomu, aby novou instalaci bylo možné používat, "
-"jako je například výběr jazyka a vytvoření uživatelského účtu."
-
-#: data/initial-setup.metainfo.xml.in:41
-msgid "elementary, Inc."
-msgstr "elementary, Inc."
-
-#: data/initial-setup.metainfo.xml.in:49 data/initial-setup.metainfo.xml.in:61
-#: data/initial-setup.metainfo.xml.in:75 data/initial-setup.metainfo.xml.in:85
-#: data/initial-setup.metainfo.xml.in:98 data/initial-setup.metainfo.xml.in:107
-msgid "Improvements:"
-msgstr "Vylepšení:"
-
-#: data/initial-setup.metainfo.xml.in:51 data/initial-setup.metainfo.xml.in:65
-#: data/initial-setup.metainfo.xml.in:78 data/initial-setup.metainfo.xml.in:91
-#: data/initial-setup.metainfo.xml.in:100
-#: data/initial-setup.metainfo.xml.in:111
-msgid "Updated translations"
-msgstr "Aktualizace překladů"
-
-#: data/initial-setup.metainfo.xml.in:63
-msgid "Improve screen reader labels for entries, pages, and buttons"
+"Runs the first time Oculus Desktop starts after installation: choose a "
+"language and keyboard layout, name the device and create your user account "
+"with a systemd-homed home directory."
 msgstr ""
 
-#: data/initial-setup.metainfo.xml.in:64
-msgid "Improve keyboard navigation"
+#: data/initial-setup.metainfo.xml.in:13
+msgid "Based on upstream work by elementary, Inc."
 msgstr ""
 
-#: data/initial-setup.metainfo.xml.in:77
-msgid "Automatically prompt for screen reader after a timeout"
-msgstr ""
+#~ msgid "Set up elementary OS"
+#~ msgstr "Nastavit elementary OS"
 
-#: data/initial-setup.metainfo.xml.in:87
-msgid "Use larger icons in views"
-msgstr ""
+#~ msgid ""
+#~ "Assists with essential tasks before a fresh install is usable, like "
+#~ "choosing a language and creating a user account."
+#~ msgstr ""
+#~ "Pomáhá s nezbytnými úkony k tomu, aby novou instalaci bylo možné "
+#~ "používat, jako je například výběr jazyka a vytvoření uživatelského účtu."
 
-#: data/initial-setup.metainfo.xml.in:88
-msgid "Make window resizable"
-msgstr ""
+#~ msgid "elementary, Inc."
+#~ msgstr "elementary, Inc."
 
-#: data/initial-setup.metainfo.xml.in:89
+#~ msgid "Improvements:"
+#~ msgstr "Vylepšení:"
+
+#~ msgid "Updated translations"
+#~ msgstr "Aktualizace překladů"
+
 #, fuzzy
-#| msgid "Set keyboard layout in accountsservice"
-msgid "Show keyboard layouts in a separate window"
-msgstr "Nastavení rozložení klávesnice v accountsservice"
-
-#: data/initial-setup.metainfo.xml.in:90
-msgid "Allow hyphens in device names"
-msgstr ""
-
-#: data/initial-setup.metainfo.xml.in:109
-msgid "Offer to switch to right-click primary mouse button"
-msgstr ""
-
-#: data/initial-setup.metainfo.xml.in:110
-msgid "Suggest connecting to a network"
-msgstr ""
+#~| msgid "Set keyboard layout in accountsservice"
+#~ msgid "Show keyboard layouts in a separate window"
+#~ msgstr "Nastavení rozložení klávesnice v accountsservice"
 
 #~ msgid "New features:"
 #~ msgstr "Nové funkce:"

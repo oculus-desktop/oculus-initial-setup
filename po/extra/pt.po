@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: pantheon-calculator\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-01-24 22:32+0000\n"
+"POT-Creation-Date: 2026-12-05 20:47+0000\n"
 "PO-Revision-Date: 2024-11-28 13:16+0000\n"
 "Last-Translator: Bruno Costa Castro Alves "
 "<bruno.costa.castro.alves@gmail.com>\n"
@@ -21,80 +21,76 @@ msgstr ""
 "X-Generator: Weblate 5.6.2\n"
 "X-Launchpad-Export-Date: 2016-09-27 06:42+0000\n"
 
-#: data/initial-setup.desktop.in:3 data/initial-setup.metainfo.xml.in:11
-msgid "Set up elementary OS"
-msgstr "Configurar o elementary OS"
+#: data/initial-setup.desktop.in:2 data/initial-setup.metainfo.xml.in:10
+msgid "Set up Oculus Desktop"
+msgstr ""
 
-#: data/initial-setup.desktop.in:4
+#: data/initial-setup.desktop.in:3
 msgid "Set up the system"
 msgstr "Configurar o sistema"
 
-#: data/initial-setup.metainfo.xml.in:10
+#: data/initial-setup.metainfo.xml.in:9
 msgid "Initial Setup"
 msgstr "Configuração inicial"
 
-#: data/initial-setup.metainfo.xml.in:13
+#: data/initial-setup.metainfo.xml.in:12
 msgid ""
-"Assists with essential tasks before a fresh install is usable, like choosing "
-"a language and creating a user account."
+"Runs the first time Oculus Desktop starts after installation: choose a "
+"language and keyboard layout, name the device and create your user account "
+"with a systemd-homed home directory."
 msgstr ""
-"Auxilia em tarefas essenciais antes que uma nova instalação seja utilizável, "
-"como escolher um idioma e criar uma conta de utilizador."
 
-#: data/initial-setup.metainfo.xml.in:41
-msgid "elementary, Inc."
-msgstr "elementary, Inc."
-
-#: data/initial-setup.metainfo.xml.in:49 data/initial-setup.metainfo.xml.in:61
-#: data/initial-setup.metainfo.xml.in:75 data/initial-setup.metainfo.xml.in:85
-#: data/initial-setup.metainfo.xml.in:98 data/initial-setup.metainfo.xml.in:107
-msgid "Improvements:"
-msgstr "Melhorias:"
-
-#: data/initial-setup.metainfo.xml.in:51 data/initial-setup.metainfo.xml.in:65
-#: data/initial-setup.metainfo.xml.in:78 data/initial-setup.metainfo.xml.in:91
-#: data/initial-setup.metainfo.xml.in:100
-#: data/initial-setup.metainfo.xml.in:111
-msgid "Updated translations"
-msgstr "Traduções atualizadas"
-
-#: data/initial-setup.metainfo.xml.in:63
-msgid "Improve screen reader labels for entries, pages, and buttons"
+#: data/initial-setup.metainfo.xml.in:13
+msgid "Based on upstream work by elementary, Inc."
 msgstr ""
-"Melhora os rótulos do leitor de ecrã para introduções, páginas e botões"
 
-#: data/initial-setup.metainfo.xml.in:64
-msgid "Improve keyboard navigation"
-msgstr "Melhora a navegação pelo teclado"
+#~ msgid "Set up elementary OS"
+#~ msgstr "Configurar o elementary OS"
 
-#: data/initial-setup.metainfo.xml.in:77
-msgid "Automatically prompt for screen reader after a timeout"
-msgstr "Invoca automaticamente o leitor de ecrã após um tempo limite"
+#~ msgid ""
+#~ "Assists with essential tasks before a fresh install is usable, like "
+#~ "choosing a language and creating a user account."
+#~ msgstr ""
+#~ "Auxilia em tarefas essenciais antes que uma nova instalação seja "
+#~ "utilizável, como escolher um idioma e criar uma conta de utilizador."
 
-#: data/initial-setup.metainfo.xml.in:87
-msgid "Use larger icons in views"
-msgstr "Utiliza ícones maiores nas visualizações"
+#~ msgid "elementary, Inc."
+#~ msgstr "elementary, Inc."
 
-#: data/initial-setup.metainfo.xml.in:88
-msgid "Make window resizable"
-msgstr "Tornar a janela redimensionável"
+#~ msgid "Improvements:"
+#~ msgstr "Melhorias:"
 
-#: data/initial-setup.metainfo.xml.in:89
-msgid "Show keyboard layouts in a separate window"
-msgstr "Mostrar os esquemas de teclado numa janela separada"
+#~ msgid "Updated translations"
+#~ msgstr "Traduções atualizadas"
 
-#: data/initial-setup.metainfo.xml.in:90
-msgid "Allow hyphens in device names"
-msgstr "Permite hífens nos nomes de dispositivos"
+#~ msgid "Improve screen reader labels for entries, pages, and buttons"
+#~ msgstr ""
+#~ "Melhora os rótulos do leitor de ecrã para introduções, páginas e botões"
 
-#: data/initial-setup.metainfo.xml.in:109
-msgid "Offer to switch to right-click primary mouse button"
-msgstr ""
-"Oferece a troca para o botão direito do rato no botão principal do rato"
+#~ msgid "Improve keyboard navigation"
+#~ msgstr "Melhora a navegação pelo teclado"
 
-#: data/initial-setup.metainfo.xml.in:110
-msgid "Suggest connecting to a network"
-msgstr "Sugere a ligação a uma rede"
+#~ msgid "Automatically prompt for screen reader after a timeout"
+#~ msgstr "Invoca automaticamente o leitor de ecrã após um tempo limite"
+
+#~ msgid "Use larger icons in views"
+#~ msgstr "Utiliza ícones maiores nas visualizações"
+
+#~ msgid "Make window resizable"
+#~ msgstr "Tornar a janela redimensionável"
+
+#~ msgid "Show keyboard layouts in a separate window"
+#~ msgstr "Mostrar os esquemas de teclado numa janela separada"
+
+#~ msgid "Allow hyphens in device names"
+#~ msgstr "Permite hífens nos nomes de dispositivos"
+
+#~ msgid "Offer to switch to right-click primary mouse button"
+#~ msgstr ""
+#~ "Oferece a troca para o botão direito do rato no botão principal do rato"
+
+#~ msgid "Suggest connecting to a network"
+#~ msgstr "Sugere a ligação a uma rede"
 
 #~ msgid "New features:"
 #~ msgstr "Novas funcionalidades:"

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: pantheon-calculator\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-01-24 22:32+0000\n"
+"POT-Creation-Date: 2026-12-05 20:47+0000\n"
 "PO-Revision-Date: 2024-05-15 14:13+0000\n"
 "Last-Translator: Nathan <bonnemainsnathan@gmail.com>\n"
 "Language-Team: French <https://l10n.elementary.io/projects/installer/initial-"
@@ -20,82 +20,80 @@ msgstr ""
 "X-Generator: Weblate 5.5\n"
 "X-Launchpad-Export-Date: 2016-09-27 06:42+0000\n"
 
-#: data/initial-setup.desktop.in:3 data/initial-setup.metainfo.xml.in:11
-msgid "Set up elementary OS"
-msgstr "Configurer elementary OS"
+#: data/initial-setup.desktop.in:2 data/initial-setup.metainfo.xml.in:10
+msgid "Set up Oculus Desktop"
+msgstr ""
 
-#: data/initial-setup.desktop.in:4
+#: data/initial-setup.desktop.in:3
 msgid "Set up the system"
 msgstr "Installer le système"
 
-#: data/initial-setup.metainfo.xml.in:10
+#: data/initial-setup.metainfo.xml.in:9
 msgid "Initial Setup"
 msgstr "Configuration initiale"
 
-#: data/initial-setup.metainfo.xml.in:13
+#: data/initial-setup.metainfo.xml.in:12
 msgid ""
-"Assists with essential tasks before a fresh install is usable, like choosing "
-"a language and creating a user account."
+"Runs the first time Oculus Desktop starts after installation: choose a "
+"language and keyboard layout, name the device and create your user account "
+"with a systemd-homed home directory."
 msgstr ""
-"Facilite les tâches essentielles avant qu'une nouvelle installation ne soit "
-"opérationnelle, comme choisir une langue et créer un compte utilisateur."
 
-#: data/initial-setup.metainfo.xml.in:41
-msgid "elementary, Inc."
-msgstr "elementary, Inc."
-
-#: data/initial-setup.metainfo.xml.in:49 data/initial-setup.metainfo.xml.in:61
-#: data/initial-setup.metainfo.xml.in:75 data/initial-setup.metainfo.xml.in:85
-#: data/initial-setup.metainfo.xml.in:98 data/initial-setup.metainfo.xml.in:107
-msgid "Improvements:"
-msgstr "Améliorations :"
-
-#: data/initial-setup.metainfo.xml.in:51 data/initial-setup.metainfo.xml.in:65
-#: data/initial-setup.metainfo.xml.in:78 data/initial-setup.metainfo.xml.in:91
-#: data/initial-setup.metainfo.xml.in:100
-#: data/initial-setup.metainfo.xml.in:111
-msgid "Updated translations"
-msgstr "Mise à jour des traductions"
-
-#: data/initial-setup.metainfo.xml.in:63
-msgid "Improve screen reader labels for entries, pages, and buttons"
+#: data/initial-setup.metainfo.xml.in:13
+msgid "Based on upstream work by elementary, Inc."
 msgstr ""
-"Améliorer les libellés des entrées, des pages et des boutons pour les "
-"lecteurs d'écran"
 
-#: data/initial-setup.metainfo.xml.in:64
-msgid "Improve keyboard navigation"
-msgstr "Améliorer la navigation au clavier"
+#~ msgid "Set up elementary OS"
+#~ msgstr "Configurer elementary OS"
 
-#: data/initial-setup.metainfo.xml.in:77
-msgid "Automatically prompt for screen reader after a timeout"
-msgstr ""
-"Demander automatiquement s'il faut activer le lecteur d'écran après un "
-"certain délai"
+#~ msgid ""
+#~ "Assists with essential tasks before a fresh install is usable, like "
+#~ "choosing a language and creating a user account."
+#~ msgstr ""
+#~ "Facilite les tâches essentielles avant qu'une nouvelle installation ne "
+#~ "soit opérationnelle, comme choisir une langue et créer un compte "
+#~ "utilisateur."
 
-#: data/initial-setup.metainfo.xml.in:87
-msgid "Use larger icons in views"
-msgstr "Utilisation de plus grandes icônes dans les vues"
+#~ msgid "elementary, Inc."
+#~ msgstr "elementary, Inc."
 
-#: data/initial-setup.metainfo.xml.in:88
-msgid "Make window resizable"
-msgstr "La fenêtre peut désormais être redimensionnée"
+#~ msgid "Improvements:"
+#~ msgstr "Améliorations :"
 
-#: data/initial-setup.metainfo.xml.in:89
-msgid "Show keyboard layouts in a separate window"
-msgstr "Affichage des dispositions du clavier dans une fenêtre distincte"
+#~ msgid "Updated translations"
+#~ msgstr "Mise à jour des traductions"
 
-#: data/initial-setup.metainfo.xml.in:90
-msgid "Allow hyphens in device names"
-msgstr "Autorisation des tirets dans le nom des périphériques"
+#~ msgid "Improve screen reader labels for entries, pages, and buttons"
+#~ msgstr ""
+#~ "Améliorer les libellés des entrées, des pages et des boutons pour les "
+#~ "lecteurs d'écran"
 
-#: data/initial-setup.metainfo.xml.in:109
-msgid "Offer to switch to right-click primary mouse button"
-msgstr "Il est désormais possible de modifier le bouton principal de la souris"
+#~ msgid "Improve keyboard navigation"
+#~ msgstr "Améliorer la navigation au clavier"
 
-#: data/initial-setup.metainfo.xml.in:110
-msgid "Suggest connecting to a network"
-msgstr "Suggestion de connexion à un réseau"
+#~ msgid "Automatically prompt for screen reader after a timeout"
+#~ msgstr ""
+#~ "Demander automatiquement s'il faut activer le lecteur d'écran après un "
+#~ "certain délai"
+
+#~ msgid "Use larger icons in views"
+#~ msgstr "Utilisation de plus grandes icônes dans les vues"
+
+#~ msgid "Make window resizable"
+#~ msgstr "La fenêtre peut désormais être redimensionnée"
+
+#~ msgid "Show keyboard layouts in a separate window"
+#~ msgstr "Affichage des dispositions du clavier dans une fenêtre distincte"
+
+#~ msgid "Allow hyphens in device names"
+#~ msgstr "Autorisation des tirets dans le nom des périphériques"
+
+#~ msgid "Offer to switch to right-click primary mouse button"
+#~ msgstr ""
+#~ "Il est désormais possible de modifier le bouton principal de la souris"
+
+#~ msgid "Suggest connecting to a network"
+#~ msgstr "Suggestion de connexion à un réseau"
 
 #~ msgid "Avoid political naming of certain locales"
 #~ msgstr "Nous avons évité les appellations politiques de certains lieux"

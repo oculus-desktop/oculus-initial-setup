@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: pantheon-calculator\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-01-24 22:32+0000\n"
+"POT-Creation-Date: 2026-12-05 20:47+0000\n"
 "PO-Revision-Date: 2025-10-23 09:55+0000\n"
 "Last-Translator: Daniel Nylander <po@danielnylander.se>\n"
 "Language-Team: Swedish <https://l10n.elementaryos.org/projects/installer/"
@@ -20,78 +20,74 @@ msgstr ""
 "X-Generator: Weblate 5.11.4\n"
 "X-Launchpad-Export-Date: 2016-09-27 06:42+0000\n"
 
-#: data/initial-setup.desktop.in:3 data/initial-setup.metainfo.xml.in:11
-msgid "Set up elementary OS"
-msgstr "Konfigurera elementary OS"
+#: data/initial-setup.desktop.in:2 data/initial-setup.metainfo.xml.in:10
+msgid "Set up Oculus Desktop"
+msgstr ""
 
-#: data/initial-setup.desktop.in:4
+#: data/initial-setup.desktop.in:3
 msgid "Set up the system"
 msgstr "Konfigurera systemet"
 
-#: data/initial-setup.metainfo.xml.in:10
+#: data/initial-setup.metainfo.xml.in:9
 msgid "Initial Setup"
 msgstr "Initial konfiguration"
 
-#: data/initial-setup.metainfo.xml.in:13
+#: data/initial-setup.metainfo.xml.in:12
 msgid ""
-"Assists with essential tasks before a fresh install is usable, like choosing "
-"a language and creating a user account."
+"Runs the first time Oculus Desktop starts after installation: choose a "
+"language and keyboard layout, name the device and create your user account "
+"with a systemd-homed home directory."
 msgstr ""
-"Hjälper till med viktiga uppgifter innan en ny installation kan användas, "
-"som att välja språk och skapa ett användarkonto."
 
-#: data/initial-setup.metainfo.xml.in:41
-msgid "elementary, Inc."
-msgstr "elementary, Inc."
+#: data/initial-setup.metainfo.xml.in:13
+msgid "Based on upstream work by elementary, Inc."
+msgstr ""
 
-#: data/initial-setup.metainfo.xml.in:49 data/initial-setup.metainfo.xml.in:61
-#: data/initial-setup.metainfo.xml.in:75 data/initial-setup.metainfo.xml.in:85
-#: data/initial-setup.metainfo.xml.in:98 data/initial-setup.metainfo.xml.in:107
-msgid "Improvements:"
-msgstr "Förbättringar:"
+#~ msgid "Set up elementary OS"
+#~ msgstr "Konfigurera elementary OS"
 
-#: data/initial-setup.metainfo.xml.in:51 data/initial-setup.metainfo.xml.in:65
-#: data/initial-setup.metainfo.xml.in:78 data/initial-setup.metainfo.xml.in:91
-#: data/initial-setup.metainfo.xml.in:100
-#: data/initial-setup.metainfo.xml.in:111
-msgid "Updated translations"
-msgstr "Uppdaterade översättningar"
+#~ msgid ""
+#~ "Assists with essential tasks before a fresh install is usable, like "
+#~ "choosing a language and creating a user account."
+#~ msgstr ""
+#~ "Hjälper till med viktiga uppgifter innan en ny installation kan användas, "
+#~ "som att välja språk och skapa ett användarkonto."
 
-#: data/initial-setup.metainfo.xml.in:63
-msgid "Improve screen reader labels for entries, pages, and buttons"
-msgstr "Förbättra etiketter för skärmläsare för poster, sidor och knappar"
+#~ msgid "elementary, Inc."
+#~ msgstr "elementary, Inc."
 
-#: data/initial-setup.metainfo.xml.in:64
-msgid "Improve keyboard navigation"
-msgstr "Förbättra navigering med tangentbordet"
+#~ msgid "Improvements:"
+#~ msgstr "Förbättringar:"
 
-#: data/initial-setup.metainfo.xml.in:77
-msgid "Automatically prompt for screen reader after a timeout"
-msgstr "Automatisk uppmaning till skärmläsare efter en tidsgräns"
+#~ msgid "Updated translations"
+#~ msgstr "Uppdaterade översättningar"
 
-#: data/initial-setup.metainfo.xml.in:87
-msgid "Use larger icons in views"
-msgstr "Använd större ikoner i vyerna"
+#~ msgid "Improve screen reader labels for entries, pages, and buttons"
+#~ msgstr "Förbättra etiketter för skärmläsare för poster, sidor och knappar"
 
-#: data/initial-setup.metainfo.xml.in:88
-msgid "Make window resizable"
-msgstr "Gör fönster möjliga att storleksändra"
+#~ msgid "Improve keyboard navigation"
+#~ msgstr "Förbättra navigering med tangentbordet"
 
-#: data/initial-setup.metainfo.xml.in:89
-msgid "Show keyboard layouts in a separate window"
-msgstr "Visa tangentbordslayouter i ett separat fönster"
+#~ msgid "Automatically prompt for screen reader after a timeout"
+#~ msgstr "Automatisk uppmaning till skärmläsare efter en tidsgräns"
 
-#: data/initial-setup.metainfo.xml.in:90
-msgid "Allow hyphens in device names"
-msgstr "Tillåt bindestreck i enhetsnamn"
+#~ msgid "Use larger icons in views"
+#~ msgstr "Använd större ikoner i vyerna"
 
-#: data/initial-setup.metainfo.xml.in:109
-msgid "Offer to switch to right-click primary mouse button"
-msgstr "Möjligt att byta till högerklick på primär musknapp"
+#~ msgid "Make window resizable"
+#~ msgstr "Gör fönster möjliga att storleksändra"
 
-#: data/initial-setup.metainfo.xml.in:110
-msgid "Suggest connecting to a network"
-msgstr "Föreslå anslutning till ett nätverk"
+#~ msgid "Show keyboard layouts in a separate window"
+#~ msgstr "Visa tangentbordslayouter i ett separat fönster"
+
+#~ msgid "Allow hyphens in device names"
+#~ msgstr "Tillåt bindestreck i enhetsnamn"
+
+#~ msgid "Offer to switch to right-click primary mouse button"
+#~ msgstr "Möjligt att byta till högerklick på primär musknapp"
+
+#~ msgid "Suggest connecting to a network"
+#~ msgstr "Föreslå anslutning till ett nätverk"
 
 #~ msgid "system-os-installer"
 #~ msgstr "system-os-installer"

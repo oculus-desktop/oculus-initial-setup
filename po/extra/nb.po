@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-01-24 22:32+0000\n"
+"POT-Creation-Date: 2026-12-05 20:47+0000\n"
 "PO-Revision-Date: 2024-06-16 21:16+0000\n"
 "Last-Translator: Allan Nordhøy <epost@anotheragency.no>\n"
 "Language-Team: Norwegian Bokmål <https://l10n.elementary.io/projects/"
@@ -13,79 +13,69 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "X-Generator: Weblate 5.5.5\n"
 
-#: data/initial-setup.desktop.in:3 data/initial-setup.metainfo.xml.in:11
-msgid "Set up elementary OS"
-msgstr "Sett opp elementary OS"
+#: data/initial-setup.desktop.in:2 data/initial-setup.metainfo.xml.in:10
+msgid "Set up Oculus Desktop"
+msgstr ""
 
-#: data/initial-setup.desktop.in:4
+#: data/initial-setup.desktop.in:3
 msgid "Set up the system"
 msgstr "Sett opp systemet"
 
-#: data/initial-setup.metainfo.xml.in:10
+#: data/initial-setup.metainfo.xml.in:9
 msgid "Initial Setup"
 msgstr "Førstegangsoppsett"
 
-#: data/initial-setup.metainfo.xml.in:13
+#: data/initial-setup.metainfo.xml.in:12
 msgid ""
-"Assists with essential tasks before a fresh install is usable, like choosing "
-"a language and creating a user account."
+"Runs the first time Oculus Desktop starts after installation: choose a "
+"language and keyboard layout, name the device and create your user account "
+"with a systemd-homed home directory."
 msgstr ""
-"Hjelper til med viktige oppgaver som gjøre en ny installasjon brukendes, som "
-"å velge språk og opprette en brukekonto."
 
-#: data/initial-setup.metainfo.xml.in:41
+#: data/initial-setup.metainfo.xml.in:13
+msgid "Based on upstream work by elementary, Inc."
+msgstr ""
+
+#~ msgid "Set up elementary OS"
+#~ msgstr "Sett opp elementary OS"
+
+#~ msgid ""
+#~ "Assists with essential tasks before a fresh install is usable, like "
+#~ "choosing a language and creating a user account."
+#~ msgstr ""
+#~ "Hjelper til med viktige oppgaver som gjøre en ny installasjon brukendes, "
+#~ "som å velge språk og opprette en brukekonto."
+
 #, fuzzy
-msgid "elementary, Inc."
-msgstr "elementary, Inc."
+#~ msgid "elementary, Inc."
+#~ msgstr "elementary, Inc."
 
-#: data/initial-setup.metainfo.xml.in:49 data/initial-setup.metainfo.xml.in:61
-#: data/initial-setup.metainfo.xml.in:75 data/initial-setup.metainfo.xml.in:85
-#: data/initial-setup.metainfo.xml.in:98 data/initial-setup.metainfo.xml.in:107
-msgid "Improvements:"
-msgstr "Forbedringer:"
+#~ msgid "Improvements:"
+#~ msgstr "Forbedringer:"
 
-#: data/initial-setup.metainfo.xml.in:51 data/initial-setup.metainfo.xml.in:65
-#: data/initial-setup.metainfo.xml.in:78 data/initial-setup.metainfo.xml.in:91
-#: data/initial-setup.metainfo.xml.in:100
-#: data/initial-setup.metainfo.xml.in:111
-msgid "Updated translations"
-msgstr "Oppdaterte oversettelser"
+#~ msgid "Updated translations"
+#~ msgstr "Oppdaterte oversettelser"
 
-#: data/initial-setup.metainfo.xml.in:63
-msgid "Improve screen reader labels for entries, pages, and buttons"
-msgstr ""
+#~ msgid "Improve keyboard navigation"
+#~ msgstr "Forbedret tastaturnavigasjon"
 
-#: data/initial-setup.metainfo.xml.in:64
-msgid "Improve keyboard navigation"
-msgstr "Forbedret tastaturnavigasjon"
+#~ msgid "Use larger icons in views"
+#~ msgstr "Større ikoner i visninger"
 
-#: data/initial-setup.metainfo.xml.in:77
-msgid "Automatically prompt for screen reader after a timeout"
-msgstr ""
+#~ msgid "Make window resizable"
+#~ msgstr "Vinduer kan endre størrelse"
 
-#: data/initial-setup.metainfo.xml.in:87
-msgid "Use larger icons in views"
-msgstr "Større ikoner i visninger"
+#~ msgid "Show keyboard layouts in a separate window"
+#~ msgstr "Vis tastaturoppsett i eget vindu"
 
-#: data/initial-setup.metainfo.xml.in:88
-msgid "Make window resizable"
-msgstr "Vinduer kan endre størrelse"
+#~ msgid "Allow hyphens in device names"
+#~ msgstr "Tillat bindestrek i enhetsnavn"
 
-#: data/initial-setup.metainfo.xml.in:89
-msgid "Show keyboard layouts in a separate window"
-msgstr "Vis tastaturoppsett i eget vindu"
+#~ msgid "Offer to switch to right-click primary mouse button"
+#~ msgstr "Tilby bytte til høyreklikk som primær museknapp"
 
-#: data/initial-setup.metainfo.xml.in:90
-msgid "Allow hyphens in device names"
-msgstr "Tillat bindestrek i enhetsnavn"
-
-#: data/initial-setup.metainfo.xml.in:109
-msgid "Offer to switch to right-click primary mouse button"
-msgstr "Tilby bytte til høyreklikk som primær museknapp"
-
-#: data/initial-setup.metainfo.xml.in:110
-msgid "Suggest connecting to a network"
-msgstr "Foreslå tilkobling til et nettverk"
+#~ msgid "Suggest connecting to a network"
+#~ msgstr "Foreslå tilkobling til et nettverk"
 
 #~ msgid "Avoid political naming of certain locales"
 #~ msgstr "Ungått politiske navn for noen lokaliteter"

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: pantheon-calculator\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-01-24 22:32+0000\n"
+"POT-Creation-Date: 2026-12-05 20:47+0000\n"
 "PO-Revision-Date: 2024-05-11 13:13+0000\n"
 "Last-Translator: Ryo Nakano <ryonakaknock3@gmail.com>\n"
 "Language-Team: Japanese <https://l10n.elementary.io/projects/installer/"
@@ -20,78 +20,74 @@ msgstr ""
 "X-Generator: Weblate 5.5\n"
 "X-Launchpad-Export-Date: 2016-09-27 06:42+0000\n"
 
-#: data/initial-setup.desktop.in:3 data/initial-setup.metainfo.xml.in:11
-msgid "Set up elementary OS"
-msgstr "elementary OS をセットアップ"
+#: data/initial-setup.desktop.in:2 data/initial-setup.metainfo.xml.in:10
+msgid "Set up Oculus Desktop"
+msgstr ""
 
-#: data/initial-setup.desktop.in:4
+#: data/initial-setup.desktop.in:3
 msgid "Set up the system"
 msgstr "システムをセットアップします"
 
-#: data/initial-setup.metainfo.xml.in:10
+#: data/initial-setup.metainfo.xml.in:9
 msgid "Initial Setup"
 msgstr "初期設定"
 
-#: data/initial-setup.metainfo.xml.in:13
+#: data/initial-setup.metainfo.xml.in:12
 msgid ""
-"Assists with essential tasks before a fresh install is usable, like choosing "
-"a language and creating a user account."
+"Runs the first time Oculus Desktop starts after installation: choose a "
+"language and keyboard layout, name the device and create your user account "
+"with a systemd-homed home directory."
 msgstr ""
-"言語の選択やユーザーアカウントの作成など、新規インストール時に必要な作業を支"
-"援します。"
 
-#: data/initial-setup.metainfo.xml.in:41
-msgid "elementary, Inc."
-msgstr "elementary, Inc."
+#: data/initial-setup.metainfo.xml.in:13
+msgid "Based on upstream work by elementary, Inc."
+msgstr ""
 
-#: data/initial-setup.metainfo.xml.in:49 data/initial-setup.metainfo.xml.in:61
-#: data/initial-setup.metainfo.xml.in:75 data/initial-setup.metainfo.xml.in:85
-#: data/initial-setup.metainfo.xml.in:98 data/initial-setup.metainfo.xml.in:107
-msgid "Improvements:"
-msgstr "改善点:"
+#~ msgid "Set up elementary OS"
+#~ msgstr "elementary OS をセットアップ"
 
-#: data/initial-setup.metainfo.xml.in:51 data/initial-setup.metainfo.xml.in:65
-#: data/initial-setup.metainfo.xml.in:78 data/initial-setup.metainfo.xml.in:91
-#: data/initial-setup.metainfo.xml.in:100
-#: data/initial-setup.metainfo.xml.in:111
-msgid "Updated translations"
-msgstr "翻訳の更新"
+#~ msgid ""
+#~ "Assists with essential tasks before a fresh install is usable, like "
+#~ "choosing a language and creating a user account."
+#~ msgstr ""
+#~ "言語の選択やユーザーアカウントの作成など、新規インストール時に必要な作業を"
+#~ "支援します。"
 
-#: data/initial-setup.metainfo.xml.in:63
-msgid "Improve screen reader labels for entries, pages, and buttons"
-msgstr "入力欄、ページ、ボタンのラベルをスクリーンリーダーを考慮し改善"
+#~ msgid "elementary, Inc."
+#~ msgstr "elementary, Inc."
 
-#: data/initial-setup.metainfo.xml.in:64
-msgid "Improve keyboard navigation"
-msgstr "キーボードナビゲーションを改善"
+#~ msgid "Improvements:"
+#~ msgstr "改善点:"
 
-#: data/initial-setup.metainfo.xml.in:77
-msgid "Automatically prompt for screen reader after a timeout"
-msgstr "一定時間経過後にスクリーンリーダーの案内音声を流すように修正"
+#~ msgid "Updated translations"
+#~ msgstr "翻訳の更新"
 
-#: data/initial-setup.metainfo.xml.in:87
-msgid "Use larger icons in views"
-msgstr "各画面でより大きなアイコンを使用するように修正"
+#~ msgid "Improve screen reader labels for entries, pages, and buttons"
+#~ msgstr "入力欄、ページ、ボタンのラベルをスクリーンリーダーを考慮し改善"
 
-#: data/initial-setup.metainfo.xml.in:88
-msgid "Make window resizable"
-msgstr "ウィンドウサイズが変更可能に"
+#~ msgid "Improve keyboard navigation"
+#~ msgstr "キーボードナビゲーションを改善"
 
-#: data/initial-setup.metainfo.xml.in:89
-msgid "Show keyboard layouts in a separate window"
-msgstr "キーボードレイアウトを別ウィンドウで表示するように修正"
+#~ msgid "Automatically prompt for screen reader after a timeout"
+#~ msgstr "一定時間経過後にスクリーンリーダーの案内音声を流すように修正"
 
-#: data/initial-setup.metainfo.xml.in:90
-msgid "Allow hyphens in device names"
-msgstr "デバイス名にハイフンを使用できるように修正"
+#~ msgid "Use larger icons in views"
+#~ msgstr "各画面でより大きなアイコンを使用するように修正"
 
-#: data/initial-setup.metainfo.xml.in:109
-msgid "Offer to switch to right-click primary mouse button"
-msgstr "マウスの主ボタンで右クリックを行うかどうか尋ねる機能を追加"
+#~ msgid "Make window resizable"
+#~ msgstr "ウィンドウサイズが変更可能に"
 
-#: data/initial-setup.metainfo.xml.in:110
-msgid "Suggest connecting to a network"
-msgstr "インターネットへの接続を提案するように修正"
+#~ msgid "Show keyboard layouts in a separate window"
+#~ msgstr "キーボードレイアウトを別ウィンドウで表示するように修正"
+
+#~ msgid "Allow hyphens in device names"
+#~ msgstr "デバイス名にハイフンを使用できるように修正"
+
+#~ msgid "Offer to switch to right-click primary mouse button"
+#~ msgstr "マウスの主ボタンで右クリックを行うかどうか尋ねる機能を追加"
+
+#~ msgid "Suggest connecting to a network"
+#~ msgstr "インターネットへの接続を提案するように修正"
 
 #~ msgid "Avoid political naming of certain locales"
 #~ msgstr "一部地域名に政治的な問題があったのを修正"

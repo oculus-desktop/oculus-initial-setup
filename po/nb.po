@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-01-24 22:32+0000\n"
+"POT-Creation-Date: 2026-12-05 20:47+0000\n"
 "PO-Revision-Date: 2023-02-14 13:25+0000\n"
 "Last-Translator: Allan Nordhøy <epost@anotheragency.no>\n"
 "Language-Team: Norwegian Bokmål <https://l10n.elementary.io/projects/"
@@ -28,121 +28,108 @@ msgstr "%s…"
 msgid "Default"
 msgstr "Forvalg"
 
-#: src/Views/AccountView.vala:58
+#: src/Views/AccountView.vala:29
 msgid "Create an Account"
 msgstr "Opprett en konto"
 
-#: src/Views/AccountView.vala:69
+#: src/Views/AccountView.vala:40
 msgid "Full Name"
 msgstr "Fullt navn"
 
-#: src/Views/AccountView.vala:75
+#: src/Views/AccountView.vala:46
 msgid "Username"
 msgstr "Brukernavn"
 
-#: src/Views/AccountView.vala:90
+#: src/Views/AccountView.vala:61
 msgid "Choose a Password"
 msgstr "Velg et passord"
 
-#: src/Views/AccountView.vala:109
+#: src/Views/AccountView.vala:80
 msgid "Confirm Password"
 msgstr "Bekreft passord"
 
-#: src/Views/AccountView.vala:122
+#: src/Views/AccountView.vala:93
 #, fuzzy
 msgid "Device name"
 msgstr "Enhetsnavn"
 
-#: src/Views/AccountView.vala:125
+#: src/Views/AccountView.vala:96
 msgid ""
 "Visible to other devices when sharing, e.g. with Bluetooth or over the "
 "network."
 msgstr ""
 "Synlig for andre enheter ved deling. F.eks med Blåtann over nettverket."
 
-#: src/Views/AccountView.vala:135
+#: src/Views/AccountView.vala:106
 #, fuzzy, c-format
 msgid "Unable to setup Hostname interface: %s"
 msgstr "Kunne ikke sette vertsnavnet «%s»"
 
-#: src/Views/AccountView.vala:166 src/Views/KeyboardLayoutView.vala:40
-#: src/Views/NetworkView.vala:68
+#: src/Views/AccountView.vala:137 src/Views/KeyboardLayoutView.vala:40
+#: src/Views/NetworkView.vala:68 src/Views/NvidiaView.vala:88
 msgid "Back"
 msgstr "Tilbake"
 
-#: src/Views/AccountView.vala:170
+#: src/Views/AccountView.vala:141
 msgid "Finish Setup"
 msgstr "Fullfør oppsett"
 
-#: src/Views/AccountView.vala:235
+#: src/Views/AccountView.vala:206
 msgid "Acceptable password"
 msgstr ""
 
-#: src/Views/AccountView.vala:237
+#: src/Views/AccountView.vala:208
 #, fuzzy
-#| msgid "Choose a Password"
 msgid "Good password"
 msgstr "Velg et passord"
 
-#: src/Views/AccountView.vala:239
+#: src/Views/AccountView.vala:210
 #, fuzzy
-#| msgid "Choose a Password"
 msgid "Great password"
 msgstr "Velg et passord"
 
-#: src/Views/AccountView.vala:260
+#: src/Views/AccountView.vala:231
 msgid "Passwords do not match"
 msgstr "Passordene samsvarer ikke"
 
-#: src/Views/AccountView.vala:266
+#: src/Views/AccountView.vala:237
 #, fuzzy
-#| msgid "Passwords do not match"
 msgid "Passwords match"
 msgstr "Passordene samsvarer ikke"
 
-#: src/Views/AccountView.vala:301
+#: src/Views/AccountView.vala:272
 msgid "The chosen username is already taken"
 msgstr "Brukernavnet du har valgt er allerede i bruk"
 
-#: src/Views/AccountView.vala:303
+#: src/Views/AccountView.vala:274
 #, fuzzy
-#| msgid ""
-#| "A username must only contain lowercase letters and numbers, without spaces"
 msgid ""
 "A username must only contain lowercase letters, numbers, hyphens, and "
 "underscores, without spaces"
 msgstr "Brukernavnet kan kun inneholde små bokstaver og tall, uten mellomrom"
 
-#: src/Views/AccountView.vala:368
+#: src/Views/AccountView.vala:373 src/Views/AccountView.vala:380
 #, fuzzy, c-format
 msgid "Creating an account for “%s” failed"
 msgstr "Kunne ikke opprette konto for «%s»"
 
-#: src/Views/AccountView.vala:375
-#, c-format
-msgid "Couldn't get permission to create an account for “%s”"
-msgstr "Fikk ikke tilgang til å opprette konto for «%s»"
-
-#: src/Views/AccountView.vala:390
+#: src/Views/AccountView.vala:399
 #, fuzzy, c-format
 msgid "Couldn't get permission to name this device “%s”"
 msgstr "Fikk ikke tilgang til å navngi «%s»-enheten"
 
-#: src/Views/AccountView.vala:394
+#: src/Views/AccountView.vala:403
 #, fuzzy, c-format
 msgid "Unable to name this device “%s”"
 msgstr "Kunne ikke navngi «%s»-enheten"
 
-#: src/Views/AccountView.vala:445
+#: src/Views/AccountView.vala:413
 #, fuzzy
 msgid "Initial Setup could not set your hostname."
 msgstr "Førstegangsoppsettet kunne ikke sette vertsnavnet ditt."
 
-#: src/Views/AccountView.vala:464
+#: src/Views/AccountView.vala:432
 #, fuzzy
-#| msgid ""
-#| "Initial Setup could not create your user. Without it, you will not be "
-#| "able to log in and may need to reinstall the OS."
 msgid ""
 "Initial Setup could not create this account. Without it, you will not be "
 "able to log in and may need to reinstall the OS."
@@ -241,9 +228,36 @@ msgstr "Plugg i en nettverkskabel"
 msgid "Skip"
 msgstr "Hopp over"
 
-#: src/Views/NetworkView.vala:88
+#: src/Views/NetworkView.vala:88 src/Views/NvidiaView.vala:92
 msgid "Next"
 msgstr "Neste"
+
+#: src/Views/NvidiaView.vala:34
+msgid "NVIDIA Graphics"
+msgstr ""
+
+#: src/Views/NvidiaView.vala:39
+msgid ""
+"This computer has NVIDIA graphics and Secure Boot turned on. A one-time "
+"approval is needed after your next restart before NVIDIA graphics can be "
+"used."
+msgstr ""
+
+#: src/Views/NvidiaView.vala:49
+msgid ""
+"After you restart, a blue screen appears. Choose “Enroll MOK”, then "
+"“Continue”, enter the password below, and choose “Reboot”."
+msgstr ""
+
+#: src/Views/NvidiaView.vala:65
+msgid ""
+"You can skip this and approve it later in System Settings. Until then, "
+"graphics still work without NVIDIA acceleration."
+msgstr ""
+
+#, c-format
+#~ msgid "Couldn't get permission to create an account for “%s”"
+#~ msgstr "Fikk ikke tilgang til å opprette konto for «%s»"
 
 #, c-format
 #~ msgid "No Permission to set hostname '%s'"

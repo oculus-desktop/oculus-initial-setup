@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-01-24 22:32+0000\n"
+"POT-Creation-Date: 2026-12-05 20:47+0000\n"
 "PO-Revision-Date: 2024-05-31 19:13+0000\n"
 "Last-Translator: DutchVipperloid <svenroelof@e.email>\n"
 "Language-Team: Dutch <https://l10n.elementary.io/projects/installer/initial-"
@@ -13,78 +13,75 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "X-Generator: Weblate 5.5\n"
 
-#: data/initial-setup.desktop.in:3 data/initial-setup.metainfo.xml.in:11
-msgid "Set up elementary OS"
-msgstr "elementary OS installeren"
+#: data/initial-setup.desktop.in:2 data/initial-setup.metainfo.xml.in:10
+msgid "Set up Oculus Desktop"
+msgstr ""
 
-#: data/initial-setup.desktop.in:4
+#: data/initial-setup.desktop.in:3
 msgid "Set up the system"
 msgstr "Het systeem installeren"
 
-#: data/initial-setup.metainfo.xml.in:10
+#: data/initial-setup.metainfo.xml.in:9
 msgid "Initial Setup"
 msgstr "Initiële instelling"
 
-#: data/initial-setup.metainfo.xml.in:13
+#: data/initial-setup.metainfo.xml.in:12
 msgid ""
-"Assists with essential tasks before a fresh install is usable, like choosing "
-"a language and creating a user account."
+"Runs the first time Oculus Desktop starts after installation: choose a "
+"language and keyboard layout, name the device and create your user account "
+"with a systemd-homed home directory."
 msgstr ""
-"Assisteert met essentiële taken voordat een nieuwe installatie bruikbaar is "
-"zoals het kiezen van een taal en het aanmaken van een gebruikersaccount."
 
-#: data/initial-setup.metainfo.xml.in:41
-msgid "elementary, Inc."
-msgstr "elementary, Inc."
+#: data/initial-setup.metainfo.xml.in:13
+msgid "Based on upstream work by elementary, Inc."
+msgstr ""
 
-#: data/initial-setup.metainfo.xml.in:49 data/initial-setup.metainfo.xml.in:61
-#: data/initial-setup.metainfo.xml.in:75 data/initial-setup.metainfo.xml.in:85
-#: data/initial-setup.metainfo.xml.in:98 data/initial-setup.metainfo.xml.in:107
-msgid "Improvements:"
-msgstr "Verbeteringen:"
+#~ msgid "Set up elementary OS"
+#~ msgstr "elementary OS installeren"
 
-#: data/initial-setup.metainfo.xml.in:51 data/initial-setup.metainfo.xml.in:65
-#: data/initial-setup.metainfo.xml.in:78 data/initial-setup.metainfo.xml.in:91
-#: data/initial-setup.metainfo.xml.in:100
-#: data/initial-setup.metainfo.xml.in:111
-msgid "Updated translations"
-msgstr "Bijgewerkte vertalingen"
+#~ msgid ""
+#~ "Assists with essential tasks before a fresh install is usable, like "
+#~ "choosing a language and creating a user account."
+#~ msgstr ""
+#~ "Assisteert met essentiële taken voordat een nieuwe installatie bruikbaar "
+#~ "is zoals het kiezen van een taal en het aanmaken van een "
+#~ "gebruikersaccount."
 
-#: data/initial-setup.metainfo.xml.in:63
-msgid "Improve screen reader labels for entries, pages, and buttons"
-msgstr "Verbeter schermlezer labels voor invoer, pagina's en knoppen"
+#~ msgid "elementary, Inc."
+#~ msgstr "elementary, Inc."
 
-#: data/initial-setup.metainfo.xml.in:64
-msgid "Improve keyboard navigation"
-msgstr "Verbeter toetsenbordnavigatie"
+#~ msgid "Improvements:"
+#~ msgstr "Verbeteringen:"
 
-#: data/initial-setup.metainfo.xml.in:77
-msgid "Automatically prompt for screen reader after a timeout"
-msgstr "Prompt schermlezer automatisch na een time-out"
+#~ msgid "Updated translations"
+#~ msgstr "Bijgewerkte vertalingen"
 
-#: data/initial-setup.metainfo.xml.in:87
-msgid "Use larger icons in views"
-msgstr "Gebruik grotere iconen in weergaven"
+#~ msgid "Improve screen reader labels for entries, pages, and buttons"
+#~ msgstr "Verbeter schermlezer labels voor invoer, pagina's en knoppen"
 
-#: data/initial-setup.metainfo.xml.in:88
-msgid "Make window resizable"
-msgstr "Venstergrootte aanpasbaar maken"
+#~ msgid "Improve keyboard navigation"
+#~ msgstr "Verbeter toetsenbordnavigatie"
 
-#: data/initial-setup.metainfo.xml.in:89
-msgid "Show keyboard layouts in a separate window"
-msgstr "Toetsenbordindeling weergeven in een apart venster"
+#~ msgid "Automatically prompt for screen reader after a timeout"
+#~ msgstr "Prompt schermlezer automatisch na een time-out"
 
-#: data/initial-setup.metainfo.xml.in:90
-msgid "Allow hyphens in device names"
-msgstr "Sta koppeltekens toe in apparaatnaam"
+#~ msgid "Use larger icons in views"
+#~ msgstr "Gebruik grotere iconen in weergaven"
 
-#: data/initial-setup.metainfo.xml.in:109
-msgid "Offer to switch to right-click primary mouse button"
-msgstr "Bied aan om te wisselen naar rechter-klik primaire muisknop"
+#~ msgid "Make window resizable"
+#~ msgstr "Venstergrootte aanpasbaar maken"
 
-#: data/initial-setup.metainfo.xml.in:110
-msgid "Suggest connecting to a network"
-msgstr "Stel voor om verbinding te maken met een netwerk"
+#~ msgid "Show keyboard layouts in a separate window"
+#~ msgstr "Toetsenbordindeling weergeven in een apart venster"
+
+#~ msgid "Allow hyphens in device names"
+#~ msgstr "Sta koppeltekens toe in apparaatnaam"
+
+#~ msgid "Offer to switch to right-click primary mouse button"
+#~ msgstr "Bied aan om te wisselen naar rechter-klik primaire muisknop"
+
+#~ msgid "Suggest connecting to a network"
+#~ msgstr "Stel voor om verbinding te maken met een netwerk"
 
 #~ msgid "New features:"
 #~ msgstr "Nieuwe functionaliteit:"

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: pantheon-calculator\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-01-24 22:32+0000\n"
+"POT-Creation-Date: 2026-12-05 20:47+0000\n"
 "PO-Revision-Date: 2024-09-07 17:04+0000\n"
 "Last-Translator: Kisaragi Hiu <mail@kisaragi-hiu.com>\n"
 "Language-Team: Chinese (Traditional) <https://l10n.elementary.io/projects/"
@@ -20,76 +20,72 @@ msgstr ""
 "X-Generator: Weblate 5.6.2\n"
 "X-Launchpad-Export-Date: 2016-09-27 06:42+0000\n"
 
-#: data/initial-setup.desktop.in:3 data/initial-setup.metainfo.xml.in:11
-msgid "Set up elementary OS"
-msgstr "為 elementary OS 進行初始設定"
+#: data/initial-setup.desktop.in:2 data/initial-setup.metainfo.xml.in:10
+msgid "Set up Oculus Desktop"
+msgstr ""
 
-#: data/initial-setup.desktop.in:4
+#: data/initial-setup.desktop.in:3
 msgid "Set up the system"
 msgstr "為系統進行初始設定"
 
-#: data/initial-setup.metainfo.xml.in:10
+#: data/initial-setup.metainfo.xml.in:9
 msgid "Initial Setup"
 msgstr "初始化安裝"
 
-#: data/initial-setup.metainfo.xml.in:13
+#: data/initial-setup.metainfo.xml.in:12
 msgid ""
-"Assists with essential tasks before a fresh install is usable, like choosing "
-"a language and creating a user account."
-msgstr "在新安裝時協助進行必要的作業，像是選擇語言和建立使用者帳號。"
+"Runs the first time Oculus Desktop starts after installation: choose a "
+"language and keyboard layout, name the device and create your user account "
+"with a systemd-homed home directory."
+msgstr ""
 
-#: data/initial-setup.metainfo.xml.in:41
-msgid "elementary, Inc."
-msgstr "elementary, Inc."
+#: data/initial-setup.metainfo.xml.in:13
+msgid "Based on upstream work by elementary, Inc."
+msgstr ""
 
-#: data/initial-setup.metainfo.xml.in:49 data/initial-setup.metainfo.xml.in:61
-#: data/initial-setup.metainfo.xml.in:75 data/initial-setup.metainfo.xml.in:85
-#: data/initial-setup.metainfo.xml.in:98 data/initial-setup.metainfo.xml.in:107
-msgid "Improvements:"
-msgstr "改善項目："
+#~ msgid "Set up elementary OS"
+#~ msgstr "為 elementary OS 進行初始設定"
 
-#: data/initial-setup.metainfo.xml.in:51 data/initial-setup.metainfo.xml.in:65
-#: data/initial-setup.metainfo.xml.in:78 data/initial-setup.metainfo.xml.in:91
-#: data/initial-setup.metainfo.xml.in:100
-#: data/initial-setup.metainfo.xml.in:111
-msgid "Updated translations"
-msgstr "翻譯更新"
+#~ msgid ""
+#~ "Assists with essential tasks before a fresh install is usable, like "
+#~ "choosing a language and creating a user account."
+#~ msgstr "在新安裝時協助進行必要的作業，像是選擇語言和建立使用者帳號。"
 
-#: data/initial-setup.metainfo.xml.in:63
-msgid "Improve screen reader labels for entries, pages, and buttons"
-msgstr "改善項目、頁面和按鈕的螢幕閱讀器標籤"
+#~ msgid "elementary, Inc."
+#~ msgstr "elementary, Inc."
 
-#: data/initial-setup.metainfo.xml.in:64
-msgid "Improve keyboard navigation"
-msgstr "改善鍵盤瀏覽"
+#~ msgid "Improvements:"
+#~ msgstr "改善項目："
 
-#: data/initial-setup.metainfo.xml.in:77
-msgid "Automatically prompt for screen reader after a timeout"
-msgstr "經過一段時間之後自動詢問使用螢幕閱讀器"
+#~ msgid "Updated translations"
+#~ msgstr "翻譯更新"
 
-#: data/initial-setup.metainfo.xml.in:87
-msgid "Use larger icons in views"
-msgstr "在各畫面中使用更大的圖示"
+#~ msgid "Improve screen reader labels for entries, pages, and buttons"
+#~ msgstr "改善項目、頁面和按鈕的螢幕閱讀器標籤"
 
-#: data/initial-setup.metainfo.xml.in:88
-msgid "Make window resizable"
-msgstr "讓視窗可以調整大小"
+#~ msgid "Improve keyboard navigation"
+#~ msgstr "改善鍵盤瀏覽"
 
-#: data/initial-setup.metainfo.xml.in:89
-msgid "Show keyboard layouts in a separate window"
-msgstr "讓鍵盤配置在另一個視窗中顯示"
+#~ msgid "Automatically prompt for screen reader after a timeout"
+#~ msgstr "經過一段時間之後自動詢問使用螢幕閱讀器"
 
-#: data/initial-setup.metainfo.xml.in:90
-msgid "Allow hyphens in device names"
-msgstr "允許裝置名稱中使用 hyphen"
+#~ msgid "Use larger icons in views"
+#~ msgstr "在各畫面中使用更大的圖示"
 
-#: data/initial-setup.metainfo.xml.in:109
-msgid "Offer to switch to right-click primary mouse button"
-msgstr "主動提供切換至右鍵為主要點擊的選項"
+#~ msgid "Make window resizable"
+#~ msgstr "讓視窗可以調整大小"
 
-#: data/initial-setup.metainfo.xml.in:110
-msgid "Suggest connecting to a network"
-msgstr "提供連線到網路的建議"
+#~ msgid "Show keyboard layouts in a separate window"
+#~ msgstr "讓鍵盤配置在另一個視窗中顯示"
+
+#~ msgid "Allow hyphens in device names"
+#~ msgstr "允許裝置名稱中使用 hyphen"
+
+#~ msgid "Offer to switch to right-click primary mouse button"
+#~ msgstr "主動提供切換至右鍵為主要點擊的選項"
+
+#~ msgid "Suggest connecting to a network"
+#~ msgstr "提供連線到網路的建議"
 
 #~ msgid "system-os-installer"
 #~ msgstr "system-os-installer"

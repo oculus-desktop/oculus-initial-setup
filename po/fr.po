@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-01-24 22:32+0000\n"
+"POT-Creation-Date: 2026-12-05 20:47+0000\n"
 "PO-Revision-Date: 2025-08-21 13:55+0000\n"
 "Last-Translator: Nathan <bonnemainsnathan@gmail.com>\n"
 "Language-Team: French <https://l10n.elementaryos.org/projects/installer/"
@@ -28,31 +28,31 @@ msgstr "%s…"
 msgid "Default"
 msgstr "Par défaut"
 
-#: src/Views/AccountView.vala:58
+#: src/Views/AccountView.vala:29
 msgid "Create an Account"
 msgstr "Créer un compte"
 
-#: src/Views/AccountView.vala:69
+#: src/Views/AccountView.vala:40
 msgid "Full Name"
 msgstr "Nom complet"
 
-#: src/Views/AccountView.vala:75
+#: src/Views/AccountView.vala:46
 msgid "Username"
 msgstr "Nom d'utilisateur"
 
-#: src/Views/AccountView.vala:90
+#: src/Views/AccountView.vala:61
 msgid "Choose a Password"
 msgstr "Choisissez un mot de passe"
 
-#: src/Views/AccountView.vala:109
+#: src/Views/AccountView.vala:80
 msgid "Confirm Password"
 msgstr "Confirmez le mot de passe"
 
-#: src/Views/AccountView.vala:122
+#: src/Views/AccountView.vala:93
 msgid "Device name"
 msgstr "Nom de l'appareil"
 
-#: src/Views/AccountView.vala:125
+#: src/Views/AccountView.vala:96
 msgid ""
 "Visible to other devices when sharing, e.g. with Bluetooth or over the "
 "network."
@@ -60,45 +60,45 @@ msgstr ""
 "Visible des autres appareils lors du partage, par ex. avec le Bluetooth ou "
 "sur le réseau."
 
-#: src/Views/AccountView.vala:135
+#: src/Views/AccountView.vala:106
 #, c-format
 msgid "Unable to setup Hostname interface: %s"
 msgstr "Impossible de configurer le nom d'hôte de l'interface : %s"
 
-#: src/Views/AccountView.vala:166 src/Views/KeyboardLayoutView.vala:40
-#: src/Views/NetworkView.vala:68
+#: src/Views/AccountView.vala:137 src/Views/KeyboardLayoutView.vala:40
+#: src/Views/NetworkView.vala:68 src/Views/NvidiaView.vala:88
 msgid "Back"
 msgstr "Retour"
 
-#: src/Views/AccountView.vala:170
+#: src/Views/AccountView.vala:141
 msgid "Finish Setup"
 msgstr "Terminer la configuration"
 
-#: src/Views/AccountView.vala:235
+#: src/Views/AccountView.vala:206
 msgid "Acceptable password"
 msgstr "Mot de passe acceptable"
 
-#: src/Views/AccountView.vala:237
+#: src/Views/AccountView.vala:208
 msgid "Good password"
 msgstr "Bon mot de passe"
 
-#: src/Views/AccountView.vala:239
+#: src/Views/AccountView.vala:210
 msgid "Great password"
 msgstr "Excellent mot de passe"
 
-#: src/Views/AccountView.vala:260
+#: src/Views/AccountView.vala:231
 msgid "Passwords do not match"
 msgstr "Les mots de passe ne correspondent pas"
 
-#: src/Views/AccountView.vala:266
+#: src/Views/AccountView.vala:237
 msgid "Passwords match"
 msgstr "Les mots de passe correspondent"
 
-#: src/Views/AccountView.vala:301
+#: src/Views/AccountView.vala:272
 msgid "The chosen username is already taken"
 msgstr "Le nom d'utilisateur est déjà pris"
 
-#: src/Views/AccountView.vala:303
+#: src/Views/AccountView.vala:274
 msgid ""
 "A username must only contain lowercase letters, numbers, hyphens, and "
 "underscores, without spaces"
@@ -106,31 +106,26 @@ msgstr ""
 "Le nom d'utilisateur ne peut contenir que des lettres minuscules, des "
 "chiffres, des traits d'union et des tirets bas, mais pas d'espaces"
 
-#: src/Views/AccountView.vala:368
+#: src/Views/AccountView.vala:373 src/Views/AccountView.vala:380
 #, c-format
 msgid "Creating an account for “%s” failed"
 msgstr "La création d'un compte pour « %s » a échoué"
 
-#: src/Views/AccountView.vala:375
-#, c-format
-msgid "Couldn't get permission to create an account for “%s”"
-msgstr "Impossible d'obtenir la permission pour créer un compte pour « %s »"
-
-#: src/Views/AccountView.vala:390
+#: src/Views/AccountView.vala:399
 #, c-format
 msgid "Couldn't get permission to name this device “%s”"
 msgstr "Impossible d'obtenir la permission de nommer cet appareil « %s »"
 
-#: src/Views/AccountView.vala:394
+#: src/Views/AccountView.vala:403
 #, c-format
 msgid "Unable to name this device “%s”"
 msgstr "Impossible de nommer cet appareil « %s »"
 
-#: src/Views/AccountView.vala:445
+#: src/Views/AccountView.vala:413
 msgid "Initial Setup could not set your hostname."
 msgstr "La configuration initiale n'a pas pu définir votre nom d'hôte."
 
-#: src/Views/AccountView.vala:464
+#: src/Views/AccountView.vala:432
 msgid ""
 "Initial Setup could not create this account. Without it, you will not be "
 "able to log in and may need to reinstall the OS."
@@ -234,9 +229,36 @@ msgstr "Connectez un câble réseau"
 msgid "Skip"
 msgstr "Ignorer"
 
-#: src/Views/NetworkView.vala:88
+#: src/Views/NetworkView.vala:88 src/Views/NvidiaView.vala:92
 msgid "Next"
 msgstr "Suivant"
+
+#: src/Views/NvidiaView.vala:34
+msgid "NVIDIA Graphics"
+msgstr ""
+
+#: src/Views/NvidiaView.vala:39
+msgid ""
+"This computer has NVIDIA graphics and Secure Boot turned on. A one-time "
+"approval is needed after your next restart before NVIDIA graphics can be "
+"used."
+msgstr ""
+
+#: src/Views/NvidiaView.vala:49
+msgid ""
+"After you restart, a blue screen appears. Choose “Enroll MOK”, then "
+"“Continue”, enter the password below, and choose “Reboot”."
+msgstr ""
+
+#: src/Views/NvidiaView.vala:65
+msgid ""
+"You can skip this and approve it later in System Settings. Until then, "
+"graphics still work without NVIDIA acceleration."
+msgstr ""
+
+#, c-format
+#~ msgid "Couldn't get permission to create an account for “%s”"
+#~ msgstr "Impossible d'obtenir la permission pour créer un compte pour « %s »"
 
 #, c-format
 #~ msgid "No Permission to set hostname '%s'"

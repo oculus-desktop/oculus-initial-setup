@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-01-24 22:32+0000\n"
+"POT-Creation-Date: 2026-12-05 20:47+0000\n"
 "PO-Revision-Date: 2017-07-11 12:01+0000\n"
 "Last-Translator: Mattias Ezequiel Mignone <memignone@gmail.com>\n"
 "Language-Team: English (Australia) <https://l10n.elementary.io/projects/"
@@ -28,106 +28,101 @@ msgstr ""
 msgid "Default"
 msgstr ""
 
-#: src/Views/AccountView.vala:58
+#: src/Views/AccountView.vala:29
 msgid "Create an Account"
 msgstr ""
 
-#: src/Views/AccountView.vala:69
+#: src/Views/AccountView.vala:40
 msgid "Full Name"
 msgstr ""
 
-#: src/Views/AccountView.vala:75
+#: src/Views/AccountView.vala:46
 msgid "Username"
 msgstr ""
 
-#: src/Views/AccountView.vala:90
+#: src/Views/AccountView.vala:61
 msgid "Choose a Password"
 msgstr ""
 
-#: src/Views/AccountView.vala:109
+#: src/Views/AccountView.vala:80
 msgid "Confirm Password"
 msgstr ""
 
-#: src/Views/AccountView.vala:122
+#: src/Views/AccountView.vala:93
 msgid "Device name"
 msgstr ""
 
-#: src/Views/AccountView.vala:125
+#: src/Views/AccountView.vala:96
 msgid ""
 "Visible to other devices when sharing, e.g. with Bluetooth or over the "
 "network."
 msgstr ""
 
-#: src/Views/AccountView.vala:135
+#: src/Views/AccountView.vala:106
 #, c-format
 msgid "Unable to setup Hostname interface: %s"
 msgstr ""
 
-#: src/Views/AccountView.vala:166 src/Views/KeyboardLayoutView.vala:40
-#: src/Views/NetworkView.vala:68
+#: src/Views/AccountView.vala:137 src/Views/KeyboardLayoutView.vala:40
+#: src/Views/NetworkView.vala:68 src/Views/NvidiaView.vala:88
 #, fuzzy
 msgid "Back"
 msgstr "Backspace"
 
-#: src/Views/AccountView.vala:170
+#: src/Views/AccountView.vala:141
 msgid "Finish Setup"
 msgstr ""
 
-#: src/Views/AccountView.vala:235
+#: src/Views/AccountView.vala:206
 msgid "Acceptable password"
 msgstr ""
 
-#: src/Views/AccountView.vala:237
+#: src/Views/AccountView.vala:208
 msgid "Good password"
 msgstr ""
 
-#: src/Views/AccountView.vala:239
+#: src/Views/AccountView.vala:210
 msgid "Great password"
 msgstr ""
 
-#: src/Views/AccountView.vala:260
+#: src/Views/AccountView.vala:231
 msgid "Passwords do not match"
 msgstr ""
 
-#: src/Views/AccountView.vala:266
+#: src/Views/AccountView.vala:237
 msgid "Passwords match"
 msgstr ""
 
-#: src/Views/AccountView.vala:301
+#: src/Views/AccountView.vala:272
 msgid "The chosen username is already taken"
 msgstr ""
 
-#: src/Views/AccountView.vala:303
+#: src/Views/AccountView.vala:274
 msgid ""
 "A username must only contain lowercase letters, numbers, hyphens, and "
 "underscores, without spaces"
 msgstr ""
 
-#: src/Views/AccountView.vala:368
+#: src/Views/AccountView.vala:373 src/Views/AccountView.vala:380
 #, c-format
 msgid "Creating an account for “%s” failed"
 msgstr ""
 
-#: src/Views/AccountView.vala:375
-#, c-format
-msgid "Couldn't get permission to create an account for “%s”"
-msgstr ""
-
-#: src/Views/AccountView.vala:390
+#: src/Views/AccountView.vala:399
 #, c-format
 msgid "Couldn't get permission to name this device “%s”"
 msgstr ""
 
-#: src/Views/AccountView.vala:394
+#: src/Views/AccountView.vala:403
 #, c-format
 msgid "Unable to name this device “%s”"
 msgstr ""
 
-#: src/Views/AccountView.vala:445
+#: src/Views/AccountView.vala:413
 msgid "Initial Setup could not set your hostname."
 msgstr ""
 
-#: src/Views/AccountView.vala:464
+#: src/Views/AccountView.vala:432
 msgid ""
 "Initial Setup could not create this account. Without it, you will not be "
 "able to log in and may need to reinstall the OS."
@@ -218,8 +213,31 @@ msgstr ""
 msgid "Skip"
 msgstr ""
 
-#: src/Views/NetworkView.vala:88
+#: src/Views/NetworkView.vala:88 src/Views/NvidiaView.vala:92
 msgid "Next"
+msgstr ""
+
+#: src/Views/NvidiaView.vala:34
+msgid "NVIDIA Graphics"
+msgstr ""
+
+#: src/Views/NvidiaView.vala:39
+msgid ""
+"This computer has NVIDIA graphics and Secure Boot turned on. A one-time "
+"approval is needed after your next restart before NVIDIA graphics can be "
+"used."
+msgstr ""
+
+#: src/Views/NvidiaView.vala:49
+msgid ""
+"After you restart, a blue screen appears. Choose “Enroll MOK”, then "
+"“Continue”, enter the password below, and choose “Reboot”."
+msgstr ""
+
+#: src/Views/NvidiaView.vala:65
+msgid ""
+"You can skip this and approve it later in System Settings. Until then, "
+"graphics still work without NVIDIA acceleration."
 msgstr ""
 
 #~ msgid "translator-credits"

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: pantheon-calculator\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-01-24 22:32+0000\n"
+"POT-Creation-Date: 2026-12-05 20:47+0000\n"
 "PO-Revision-Date: 2024-05-14 09:13+0000\n"
 "Last-Translator: Ihor Hordiichuk <igor_ck@outlook.com>\n"
 "Language-Team: Ukrainian <https://l10n.elementary.io/projects/installer/"
@@ -21,80 +21,77 @@ msgstr ""
 "X-Generator: Weblate 5.5\n"
 "X-Launchpad-Export-Date: 2016-09-27 06:42+0000\n"
 
-#: data/initial-setup.desktop.in:3 data/initial-setup.metainfo.xml.in:11
-msgid "Set up elementary OS"
-msgstr "Встановити elementary OS"
+#: data/initial-setup.desktop.in:2 data/initial-setup.metainfo.xml.in:10
+msgid "Set up Oculus Desktop"
+msgstr ""
 
-#: data/initial-setup.desktop.in:4
+#: data/initial-setup.desktop.in:3
 msgid "Set up the system"
 msgstr "Встановити систему"
 
-#: data/initial-setup.metainfo.xml.in:10
+#: data/initial-setup.metainfo.xml.in:9
 msgid "Initial Setup"
 msgstr "Початкове налаштування"
 
-#: data/initial-setup.metainfo.xml.in:13
+#: data/initial-setup.metainfo.xml.in:12
 msgid ""
-"Assists with essential tasks before a fresh install is usable, like choosing "
-"a language and creating a user account."
+"Runs the first time Oculus Desktop starts after installation: choose a "
+"language and keyboard layout, name the device and create your user account "
+"with a systemd-homed home directory."
 msgstr ""
-"Допомагає виконати основні завдання, перш ніж нова установка стане придатною "
-"для вжитку, наприклад, вибір мови та створення облікового запису користувача."
 
-#: data/initial-setup.metainfo.xml.in:41
-msgid "elementary, Inc."
-msgstr "elementary, Inc."
-
-#: data/initial-setup.metainfo.xml.in:49 data/initial-setup.metainfo.xml.in:61
-#: data/initial-setup.metainfo.xml.in:75 data/initial-setup.metainfo.xml.in:85
-#: data/initial-setup.metainfo.xml.in:98 data/initial-setup.metainfo.xml.in:107
-msgid "Improvements:"
-msgstr "Удосконалення:"
-
-#: data/initial-setup.metainfo.xml.in:51 data/initial-setup.metainfo.xml.in:65
-#: data/initial-setup.metainfo.xml.in:78 data/initial-setup.metainfo.xml.in:91
-#: data/initial-setup.metainfo.xml.in:100
-#: data/initial-setup.metainfo.xml.in:111
-msgid "Updated translations"
-msgstr "Оновлено переклади"
-
-#: data/initial-setup.metainfo.xml.in:63
-msgid "Improve screen reader labels for entries, pages, and buttons"
+#: data/initial-setup.metainfo.xml.in:13
+msgid "Based on upstream work by elementary, Inc."
 msgstr ""
-"Удосконалення міток для зчитування з екрана для записів, сторінок і кнопок"
 
-#: data/initial-setup.metainfo.xml.in:64
-msgid "Improve keyboard navigation"
-msgstr "Покращення навігації клавіатурою"
+#~ msgid "Set up elementary OS"
+#~ msgstr "Встановити elementary OS"
 
-#: data/initial-setup.metainfo.xml.in:77
-msgid "Automatically prompt for screen reader after a timeout"
-msgstr ""
-"Автоматичний запит на зчитування з екрана після завершення часу очікування"
+#~ msgid ""
+#~ "Assists with essential tasks before a fresh install is usable, like "
+#~ "choosing a language and creating a user account."
+#~ msgstr ""
+#~ "Допомагає виконати основні завдання, перш ніж нова установка стане "
+#~ "придатною для вжитку, наприклад, вибір мови та створення облікового "
+#~ "запису користувача."
 
-#: data/initial-setup.metainfo.xml.in:87
-msgid "Use larger icons in views"
-msgstr "Збільшені піктограми у поданнях"
+#~ msgid "elementary, Inc."
+#~ msgstr "elementary, Inc."
 
-#: data/initial-setup.metainfo.xml.in:88
-msgid "Make window resizable"
-msgstr "Вікно змінюваного розміру"
+#~ msgid "Improvements:"
+#~ msgstr "Удосконалення:"
 
-#: data/initial-setup.metainfo.xml.in:89
-msgid "Show keyboard layouts in a separate window"
-msgstr "Показ розкладок клавіатури в окремому вікні"
+#~ msgid "Updated translations"
+#~ msgstr "Оновлено переклади"
 
-#: data/initial-setup.metainfo.xml.in:90
-msgid "Allow hyphens in device names"
-msgstr "Дозволено дефіс у назвах пристроїв"
+#~ msgid "Improve screen reader labels for entries, pages, and buttons"
+#~ msgstr ""
+#~ "Удосконалення міток для зчитування з екрана для записів, сторінок і кнопок"
 
-#: data/initial-setup.metainfo.xml.in:109
-msgid "Offer to switch to right-click primary mouse button"
-msgstr "Пропозиція змінити основну кнопку миші на праву"
+#~ msgid "Improve keyboard navigation"
+#~ msgstr "Покращення навігації клавіатурою"
 
-#: data/initial-setup.metainfo.xml.in:110
-msgid "Suggest connecting to a network"
-msgstr "Пропозиція під'єднатися до мережі"
+#~ msgid "Automatically prompt for screen reader after a timeout"
+#~ msgstr ""
+#~ "Автоматичний запит на зчитування з екрана після завершення часу очікування"
+
+#~ msgid "Use larger icons in views"
+#~ msgstr "Збільшені піктограми у поданнях"
+
+#~ msgid "Make window resizable"
+#~ msgstr "Вікно змінюваного розміру"
+
+#~ msgid "Show keyboard layouts in a separate window"
+#~ msgstr "Показ розкладок клавіатури в окремому вікні"
+
+#~ msgid "Allow hyphens in device names"
+#~ msgstr "Дозволено дефіс у назвах пристроїв"
+
+#~ msgid "Offer to switch to right-click primary mouse button"
+#~ msgstr "Пропозиція змінити основну кнопку миші на праву"
+
+#~ msgid "Suggest connecting to a network"
+#~ msgstr "Пропозиція під'єднатися до мережі"
 
 #~ msgid "Avoid political naming of certain locales"
 #~ msgstr "Уникнення політичних назв окремих локалей"
