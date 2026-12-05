@@ -71,6 +71,45 @@ def create_home(user, real, password, locale):
     fail("homectl create failed: " + last_error)
 
 
+def label_home(user, password):
+    """Give the new home its SELinux labels.
+
+    systemd-homed creates the home's file system (and the .identity files in it) without labels, so the
+    enforcing system denies login(1) (local_login_t) access to the home: "change directory failed: Permission
+    denied". Activate the home, restore the labels from policy, and deactivate it again. Best effort: a failure
+    here must not undo the user that was just created.
+    """
+    if subprocess.run(["selinuxenabled"], capture_output=True).returncode != 0:
+        return
+
+    env = dict(os.environ, PASSWORD=password)
+    if subprocess.run(["homectl", "activate", user], env=env, capture_output=True).returncode != 0:
+        return
+    try:
+        subprocess.run(["restorecon", "-RF", os.path.realpath("/home/" + user)], capture_output=True)
+    finally:
+        subprocess.run(["homectl", "deactivate", user], capture_output=True)
+
+
+def register_with_accountsservice(user):
+    """Make the greeter list the new user.
+
+    The greeter builds its user list from AccountsService, which only lists a systemd-homed user (it has no
+    /etc/passwd entry and a UID in the 60001-60513 homed range) once /var/lib/AccountsService/users/<user>
+    exists. Without it the greeter believes the system has no users, tries to start Initial Setup again and
+    shows nothing. The name was validated against USERNAME_RE, so it is safe as a file name.
+    """
+    directory = "/var/lib/AccountsService/users"
+    os.makedirs(directory, mode=0o700, exist_ok=True)
+    path = os.path.join(directory, user)
+    with open(path, "w") as handle:
+        handle.write("[User]\nSystemAccount=false\n")
+    os.chmod(path, 0o600)
+    subprocess.run(["restorecon", "-F", path], capture_output=True)
+    # accounts-daemon only reads the directory when it starts
+    subprocess.run(["systemctl", "try-restart", "accounts-daemon.service"], capture_output=True)
+
+
 def write_system_defaults(locale, layouts, left_handed):
     if locale:
         with open("/etc/locale.conf", "w") as handle:
@@ -106,6 +145,8 @@ def main():
 
     user, real, password, locale, layouts, left_handed = read_request()
     create_home(user, real, password, locale)
+    label_home(user, password)
+    register_with_accountsservice(user)
     write_system_defaults(locale, layouts, left_handed)
 
     os.makedirs(STAMP_DIR, exist_ok=True)
