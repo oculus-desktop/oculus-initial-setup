@@ -4,7 +4,8 @@
 """Privileged half of Oculus Desktop initial setup.
 
 Started through pkexec (polkit action com.oculusdesktop.initial-setup.apply). Reads one JSON request on
-stdin, creates the user with systemd-homed, writes the system locale/keyboard defaults and marks the
+stdin, creates the user with systemd-homed (an encrypted LUKS home; unencrypted storage only when the request sets
+allowUnencrypted, otherwise exit status 3), writes the system locale/keyboard defaults and marks the
 setup as done. Nothing from the request is ever put on a command line or logged.
 """
 import json
@@ -19,8 +20,12 @@ USERNAME_RE = re.compile(r"^[a-z][-a-z0-9_]{0,30}$")
 LOCALE_RE = re.compile(r"^[A-Za-z0-9_.@-]{1,64}$")
 LAYOUT_RE = re.compile(r"^[a-z0-9_]+(\+[A-Za-z0-9_]+)?$")
 RESERVED = {"root", "daemon", "bin", "sys", "nobody", "greetd", "oculus-setup", "liveuser"}
-# Tried in order: an encrypted LUKS home first, then plain btrfs subvolume / directory.
-STORAGES = ["luks", "subvolume", "directory"]
+# An encrypted LUKS home is always tried first. The unencrypted backends are only tried when the request
+# explicitly allows it (the user confirmed in the UI), never silently.
+ENCRYPTED_STORAGES = ["luks"]
+UNENCRYPTED_STORAGES = ["subvolume", "directory"]
+# Exit status telling the caller that an encrypted home could not be created and nothing was changed
+EXIT_NO_ENCRYPTION = 3
 
 
 def fail(message):
@@ -51,23 +56,29 @@ def read_request():
     if not isinstance(layouts, list) or not all(isinstance(l, str) and LAYOUT_RE.match(l) for l in layouts):
         fail("invalid keyboard layouts")
 
-    return user, real, password, locale, layouts, bool(request.get("leftHanded", False))
+    return (user, real, password, locale, layouts, bool(request.get("leftHanded", False)),
+            bool(request.get("allowUnencrypted", False)))
 
 
-def create_home(user, real, password, locale):
+def create_home(user, real, password, locale, allow_unencrypted=False):
     env = dict(os.environ, NEWPASSWORD=password)
     last_error = ""
-    for storage in STORAGES:
+    storages = ENCRYPTED_STORAGES + (UNENCRYPTED_STORAGES if allow_unencrypted else [])
+    for storage in storages:
         command = ["homectl", "create", user, "--real-name=" + real, "--member-of=wheel",
                    "--storage=" + storage, "--shell=/bin/bash"]
         if locale:
             command.append("--language=" + locale)
         result = subprocess.run(command, env=env, capture_output=True, text=True)
         if result.returncode == 0:
+            print("home-storage: " + storage)
             return
         last_error = result.stderr.strip()
         # Clean up a half created record before trying the next storage backend
         subprocess.run(["homectl", "remove", user], capture_output=True)
+    if not allow_unencrypted:
+        print("homectl could not create an encrypted (LUKS) home: " + last_error, file=sys.stderr)
+        sys.exit(EXIT_NO_ENCRYPTION)
     fail("homectl create failed: " + last_error)
 
 
@@ -152,8 +163,8 @@ def main():
     if os.path.exists(STAMP):
         fail("initial setup was already completed")
 
-    user, real, password, locale, layouts, left_handed = read_request()
-    create_home(user, real, password, locale)
+    user, real, password, locale, layouts, left_handed, allow_unencrypted = read_request()
+    create_home(user, real, password, locale, allow_unencrypted)
     label_home(user, password)
     allocate_subids(user)
     register_with_accountsservice(user)

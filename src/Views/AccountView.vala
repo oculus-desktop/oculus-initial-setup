@@ -322,7 +322,7 @@ public class Installer.AccountView : AbstractInstallerView {
      * creates the user with systemd-homed and reads its request as JSON on stdin so the password never
      * appears in a command line or environment of this process.
      */
-    private async bool create_user () {
+    private async bool create_user (bool allow_unencrypted = false) {
         unowned var configuration = Configuration.get_default ();
 
         string? locale = null;
@@ -354,6 +354,7 @@ public class Installer.AccountView : AbstractInstallerView {
         }
         builder.end_array ();
         builder.set_member_name ("leftHanded").add_boolean_value (configuration.left_handed);
+        builder.set_member_name ("allowUnencrypted").add_boolean_value (allow_unencrypted);
         builder.end_object ();
 
         var generator = new Json.Generator ();
@@ -368,6 +369,14 @@ public class Installer.AccountView : AbstractInstallerView {
 
             string? output = null;
             yield process.communicate_utf8_async (request, null, out output, null);
+            if (process.get_if_exited () && process.get_exit_status () == EXIT_NO_ENCRYPTION) {
+                // The helper created nothing: ask before ever falling back to an unencrypted home
+                if (yield confirm_unencrypted_home (output)) {
+                    return yield create_user (true);
+                }
+                return false;
+            }
+
             if (!process.get_successful ()) {
                 show_account_creation_error (
                     _("Creating an account for “%s” failed").printf (username_entry.text),
@@ -424,6 +433,40 @@ public class Installer.AccountView : AbstractInstallerView {
 
         error_dialog.present ();
         error_dialog.response.connect (error_dialog.destroy);
+    }
+
+    // Exit status of the helper when no encrypted (LUKS) home could be created
+    private const int EXIT_NO_ENCRYPTION = 3;
+
+    private async bool confirm_unencrypted_home (string? error_message) {
+        var dialog = new Granite.MessageDialog.with_image_from_icon_name (
+            _("Your home folder can’t be encrypted"),
+            _("Initial Setup could not create an encrypted home folder. You can go back and try again, or continue with an unencrypted home folder, which anyone with physical access to this device can read."),
+            "dialog-warning",
+            Gtk.ButtonsType.NONE
+        ) {
+            modal = true,
+            transient_for = (Gtk.Window) get_root ()
+        };
+        dialog.add_button (_("Go Back"), Gtk.ResponseType.CANCEL);
+        var continue_button = dialog.add_button (_("Create Unencrypted Home Folder"), Gtk.ResponseType.ACCEPT);
+        continue_button.add_css_class (Granite.CssClass.DESTRUCTIVE);
+        dialog.set_default_response (Gtk.ResponseType.CANCEL);
+
+        if (error_message != null) {
+            dialog.show_error_details (error_message);
+        }
+
+        bool accepted = false;
+        dialog.response.connect ((response) => {
+            accepted = response == Gtk.ResponseType.ACCEPT;
+            dialog.destroy ();
+            confirm_unencrypted_home.callback ();
+        });
+        dialog.present ();
+        yield;
+
+        return accepted;
     }
 
     private void show_account_creation_error (string primary_text, string? error_message = null) {
