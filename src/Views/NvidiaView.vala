@@ -5,14 +5,14 @@
 
 /**
  * Shown during first-run setup on a Secure Boot machine with an NVIDIA GPU. The NVIDIA kernel modules are signed
- * with the Oculus module key, which Secure Boot only trusts after a one-time approval at the next restart.
+ * with the Universal Blue module key, which Secure Boot only trusts after a one-time approval at the next restart.
  * The key is queued for approval by /usr/libexec/oculus-nvidia-mok (a root service, early at boot), so this page
  * only has to tell the user what to expect. The password is fixed and public on purpose (it only proves that
  * someone is at the keyboard); keep in sync with oculus-nvidia-mok and oculus-settings-system.
  */
 public class Installer.NvidiaView : AbstractInstallerView {
     private const string STATUS_PATH = "/run/oculus/mok-status.json";
-    private const string MOK_PASSWORD = "oculusdesktop";
+    private const string MOK_PASSWORD = "universalblue";
 
     /** True when the key is queued or still needs queueing, so the user has something to do at the next restart. */
     public static bool needed () {
