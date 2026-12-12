@@ -26,6 +26,34 @@ ENCRYPTED_STORAGES = ["luks"]
 UNENCRYPTED_STORAGES = ["subvolume", "directory"]
 # Exit status telling the caller that an encrypted home could not be created and nothing was changed
 EXIT_NO_ENCRYPTION = 3
+GIB = 1 << 30
+# Space the operating system keeps on the volume that also holds the home image: updates stage a whole new
+# image next to the running one, and Flatpak and Podman live there too.
+OS_RESERVE_MIN = 48 * GIB
+OS_RESERVE_FRACTION = 0.20
+HOME_SIZE_MIN = 8 * GIB
+
+
+def home_disk_size(available, total):
+    """Size in bytes for a new LUKS home, leaving the operating system room to update.
+
+    homectl defaults to most of the free space, which leaves the OS volume too full to stage an update
+    (bootc refuses below ostree's min-free-space). Keep max(48 GiB, 20% of the volume) for the OS and give
+    the home the rest; on a very small volume split what is there. Never below HOME_SIZE_MIN or above what
+    is available. The size can always be grown later with homectl resize.
+    """
+    reserve = max(OS_RESERVE_MIN, int(total * OS_RESERVE_FRACTION))
+    size = available - reserve
+    if size < HOME_SIZE_MIN:
+        size = available // 2
+    size = max(size, min(HOME_SIZE_MIN, available))
+    return size // GIB * GIB if size >= GIB else size
+
+
+def volume_space(path="/var/home"):
+    """(available, total) bytes of the file system that will hold the home image."""
+    stat = os.statvfs(path)
+    return stat.f_bavail * stat.f_frsize, stat.f_blocks * stat.f_frsize
 
 
 def fail(message):
@@ -67,6 +95,15 @@ def create_home(user, real, password, locale, allow_unencrypted=False):
     for storage in storages:
         command = ["homectl", "create", user, "--real-name=" + real, "--member-of=wheel",
                    "--storage=" + storage, "--shell=/bin/bash"]
+        if storage == "luks":
+            # Only the LUKS image is a file on the OS volume; the other backends use quotas
+            try:
+                available, total = volume_space()
+                size = home_disk_size(available, total)
+                if size > 0:
+                    command.append("--disk-size=%d" % size)
+            except OSError:
+                pass  # fall back to homectl's own default rather than failing account creation
         if locale:
             command.append("--language=" + locale)
         result = subprocess.run(command, env=env, capture_output=True, text=True)
