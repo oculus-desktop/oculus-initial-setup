@@ -194,6 +194,15 @@ def write_system_defaults(locale, layouts, left_handed):
         subprocess.run(["dconf", "update"], capture_output=True)
 
 
+def fetch_app_languages():
+    """Download the apps' translations for the language just chosen.
+
+    The default apps are downloaded from first boot, before anyone picks a language, so Flatpak only fetched the
+    system's initial one. The service (from os-image) updates them now that the locale is written. Best effort.
+    """
+    subprocess.run(["systemctl", "--no-block", "start", "oculus-flatpak-languages.service"], capture_output=True)
+
+
 def main():
     if os.geteuid() != 0:
         fail("must run as root through pkexec")
@@ -206,6 +215,7 @@ def main():
     allocate_subids(user)
     register_with_accountsservice(user)
     write_system_defaults(locale, layouts, left_handed)
+    fetch_app_languages()
 
     os.makedirs(STAMP_DIR, exist_ok=True)
     with open(STAMP, "w") as handle:

@@ -7,6 +7,10 @@ an unencrypted subvolume/directory only after the user confirms) by the root hel
 (polkit action `com.oculusdesktop.initial-setup.apply`); it also writes the locale and keyboard defaults and the
 `/var/lib/oculus/initial-setup.done` stamp.
 
+The default apps are not part of the OS image: `os-image`'s `oculus-flatpak-preinstall` service downloads them from first
+boot. If it is still running when setup is finished, a progress page waits for it (`/run/oculus-preinstall/status.json`);
+when the download fails or stalls, the user can finish anyway.
+
 The setup session (`session/`) is a gnome-session + gala (`GALA_SESSION_TYPE=installer`) session meant to be run
 by greetd as the `oculus-setup` system user while the stamp does not exist yet (see `oculus-desktop/os-image`).
 

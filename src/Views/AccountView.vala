@@ -309,11 +309,26 @@ public class Installer.AccountView : AbstractInstallerView {
             return;
         }
 
+        yield wait_for_apps ();
+
         if (!yield create_user ()) {
             return;
         }
 
         Application.get_default ().quit ();
+    }
+
+    // The default apps download from first boot: finish once they are here, so the new desktop is not missing them
+    private async void wait_for_apps () {
+        if (!AppsView.needed ()) {
+            return;
+        }
+
+        var navigation_view = (Adw.NavigationView) get_parent ();
+        var apps_view = new AppsView ();
+        navigation_view.push (apps_view);
+        yield apps_view.wait_for_apps ();
+        navigation_view.pop ();
     }
 
     /**

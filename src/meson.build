@@ -10,6 +10,7 @@ vala_files = [
     'Utils.vala',
     'Views/AbstractInstallerView.vala',
     'Views/AccountView.vala',
+    'Views/AppsView.vala',
     'Views/KeyboardLayoutView.vala',
     'Views/LanguageView.vala',
     'Views/NetworkView.vala',
