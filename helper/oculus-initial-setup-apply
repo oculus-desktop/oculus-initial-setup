@@ -61,6 +61,38 @@ def fail(message):
     sys.exit(1)
 
 
+# The usual country of the languages whose country code differs from their language code
+MAIN_COUNTRY = {
+    "ar": "EG", "bn": "BD", "ca": "ES", "cs": "CZ", "da": "DK", "el": "GR", "en": "US", "et": "EE", "eu": "ES",
+    "fa": "IR", "he": "IL", "hi": "IN", "ja": "JP", "ko": "KR", "nb": "NO", "sl": "SI", "sv": "SE", "uk": "UA",
+    "vi": "VN", "zh": "CN",
+}
+
+
+def utf8_locale(locale, available=None):
+    """Return the UTF-8 variant of a locale such as "en_US" or "de".
+
+    A locale without a codeset is ISO-8859-1 to glibc. The language chosen in setup has none.
+    """
+    if not locale or "." in locale:
+        return locale
+    name, at, modifier = locale.partition("@")
+    if "_" not in name:
+        name = name + "_" + MAIN_COUNTRY.get(name, name.upper())
+    if available is None:
+        listed = subprocess.run(["localectl", "list-locales"], capture_output=True, text=True)
+        available = listed.stdout.split()
+    wanted = name + ".UTF-8" + at + modifier
+    if wanted in available:
+        return wanted
+    # The language's usual country is not installed: take another one that speaks it
+    prefix = locale.partition("@")[0].split("_")[0] + "_"
+    for candidate in available:
+        if candidate.startswith(prefix) and candidate.endswith(".UTF-8" + at + modifier):
+            return candidate
+    return wanted if "_" in locale else "C.UTF-8"
+
+
 def read_request():
     try:
         request = json.load(sys.stdin)
@@ -81,6 +113,7 @@ def read_request():
         fail("invalid password")
     if locale and not LOCALE_RE.match(locale):
         fail("invalid locale")
+    locale = utf8_locale(locale)
     if not isinstance(layouts, list) or not all(isinstance(l, str) and LAYOUT_RE.match(l) for l in layouts):
         fail("invalid keyboard layouts")
 
