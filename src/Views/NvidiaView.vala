@@ -4,7 +4,8 @@
  */
 
 /**
- * Shown during first-run setup on a Secure Boot machine with an NVIDIA GPU. The NVIDIA kernel modules are signed
+ * Shown during first-run setup on a Secure Boot machine with hardware that needs one of the bundled drivers (NVIDIA
+ * graphics, a Razer keyboard or mouse, the Xbox wireless adapter). Those kernel modules are signed
  * with the Universal Blue module key, which Secure Boot only trusts after a one-time approval at the next restart.
  * The key is queued for approval by /usr/libexec/oculus-nvidia-mok (a root service, early at boot), so this page
  * only has to tell the user what to expect. The password is fixed and public on purpose (it only proves that
@@ -13,6 +14,29 @@
 public class Installer.NvidiaView : AbstractInstallerView {
     private const string STATUS_PATH = "/run/oculus/mok-status.json";
     private const string MOK_PASSWORD = "universalblue";
+
+    private static string hardware () {
+        string contents = "";
+        try {
+            FileUtils.get_contents (STATUS_PATH, out contents);
+        } catch (Error e) {
+            debug ("No Secure Boot status: %s", e.message);
+        }
+
+        string[] names = {};
+        if ("\"nvidia\"" in contents) {
+            names += _("NVIDIA graphics");
+        }
+        if ("\"razer\"" in contents) {
+            names += _("your Razer keyboard or mouse");
+        }
+        if ("\"xbox-dongle\"" in contents) {
+            names += _("the Xbox Wireless Adapter");
+        }
+
+        // Empty when only the removal of the earlier Oculus key is queued
+        return names.length > 0 ? string.joinv (", ", names) : _("NVIDIA graphics");
+    }
 
     /** True when the key is queued or still needs queueing, so the user has something to do at the next restart. */
     public static bool needed () {
@@ -26,17 +50,17 @@ public class Installer.NvidiaView : AbstractInstallerView {
     }
 
     construct {
-        var image = new Gtk.Image.from_icon_name ("video-display") {
+        var image = new Gtk.Image.from_icon_name ("security-high") {
             pixel_size = 128,
             valign = Gtk.Align.END
         };
 
-        title = _("NVIDIA Graphics");
+        title = _("Secure Boot Approval");
 
         var title_label = new Gtk.Label (title);
 
         var details_label = new Gtk.Label (
-            _("This computer has NVIDIA graphics and Secure Boot turned on. A one-time approval is needed after your next restart before NVIDIA graphics can be used.")
+            _("This computer has Secure Boot turned on. A one-time approval is needed after your next restart before you can use: %s.").printf (hardware ())
         ) {
             hexpand = true,
             max_width_chars = 1, // Make Gtk wrap, but not expand the window
@@ -62,7 +86,7 @@ public class Installer.NvidiaView : AbstractInstallerView {
         password_label.add_css_class (Granite.STYLE_CLASS_H2_LABEL);
 
         var skip_label = new Gtk.Label (
-            _("You can skip this and approve it later in System Settings. Until then, graphics still work without NVIDIA acceleration.")
+            _("You can skip this and approve it later in System Settings. Until then, the computer works, but without the drivers for this hardware.")
         ) {
             hexpand = true,
             max_width_chars = 1,
