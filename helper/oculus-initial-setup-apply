@@ -121,10 +121,28 @@ def read_request():
             bool(request.get("allowUnencrypted", False)))
 
 
+def system_disk_encrypted(path="/var/home"):
+    """Whether homes are on an encrypted Btrfs volume, where each can simply be a subvolume (os-image ADR 0028)"""
+    def output(*argv):
+        return subprocess.run(argv, capture_output=True, text=True, check=True).stdout.split()
+
+    try:
+        if output("findmnt", "--noheadings", "--output", "FSTYPE", "--target", path) != ["btrfs"]:
+            return False
+        source = output("findmnt", "--noheadings", "--nofsroot", "--output", "SOURCE", "--target", path)[0]
+        return "crypt" in output("lsblk", "--inverse", "--noheadings", "--raw", "--output", "TYPE", source)
+    except (OSError, IndexError, subprocess.CalledProcessError):
+        return False
+
+
 def create_home(user, real, password, locale, allow_unencrypted=False):
     env = dict(os.environ, NEWPASSWORD=password)
     last_error = ""
-    storages = ENCRYPTED_STORAGES + (UNENCRYPTED_STORAGES if allow_unencrypted else [])
+    if system_disk_encrypted():
+        # Already encrypted underneath: no image to size, and nothing that has to grow or shrink
+        storages = ["subvolume"] + ENCRYPTED_STORAGES
+    else:
+        storages = ENCRYPTED_STORAGES + (UNENCRYPTED_STORAGES if allow_unencrypted else [])
     for storage in storages:
         command = ["homectl", "create", user, "--real-name=" + real, "--member-of=wheel",
                    "--storage=" + storage, "--shell=/bin/bash"]
@@ -251,6 +269,9 @@ def main():
     fetch_app_languages()
 
     os.makedirs(STAMP_DIR, exist_ok=True)
+    # Encryption was just asked about in the installer: the login screen's offer is for computers set up before it
+    with open(STAMP_DIR + "/encrypt-offer.skipped", "w"):
+        pass
     with open(STAMP, "w") as handle:
         handle.write("done\n")
 
