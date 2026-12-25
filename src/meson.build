@@ -1,6 +1,6 @@
 
-vala_files = [
-    'Application.vala',
+# Everything but the file holding main (), which the tests build too
+program_sources = files(
     'MainWindow.vala',
     'Helpers/AccountsServiceInterface.vala',
     'Helpers/LocaleHelper.vala',
@@ -16,7 +16,7 @@ vala_files = [
     'Views/NetworkView.vala',
     'Views/NvidiaView.vala',
     'Widgets/VariantWidget.vala'
-]
+)
 
 configuration_data = configuration_data()
 configuration_data.set('GETTEXT_PACKAGE', meson.project_name())
@@ -34,6 +34,6 @@ config_file = configure_file(
     configuration: configuration_data
 )
 
-executable(meson.project_name(), vala_files, config_file,
+executable(meson.project_name(), 'Application.vala', program_sources, config_file,
            dependencies : dependencies,
            install: true)

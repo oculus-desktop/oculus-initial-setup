@@ -48,5 +48,6 @@ dependencies = [
 
 subdir('po')
 subdir('src')
+subdir('tests')
 subdir('data')
 subdir('session')
