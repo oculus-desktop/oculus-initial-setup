@@ -333,10 +333,7 @@ void test_network_page () {
 }
 
 void test_secure_boot_page () {
-    // The page is only shown when the status file exists; without one, as here, building it logs criticals
-    Log.set_always_fatal (LogLevelFlags.LEVEL_ERROR);
     var view = new Installer.NvidiaView ();
-    Log.set_always_fatal (LogLevelFlags.LEVEL_ERROR | LogLevelFlags.LEVEL_CRITICAL);
     var window = show (view);
     var steps = 0;
     view.next_step.connect (() => steps++);

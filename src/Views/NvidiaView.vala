@@ -21,6 +21,7 @@ public class Installer.NvidiaView : AbstractInstallerView {
             FileUtils.get_contents (STATUS_PATH, out contents);
         } catch (Error e) {
             debug ("No Secure Boot status: %s", e.message);
+            contents = ""; // A failed read leaves it null
         }
 
         string[] names = {};
