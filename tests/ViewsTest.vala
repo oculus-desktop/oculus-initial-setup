@@ -1,11 +1,14 @@
 /* The setup pages driven as a person would, with stand-ins for hostnamed, polkit and pkexec */
 
+[CCode (cname = "g_assert_cmpint", cheader_filename = "glib.h")]
+extern void assert_cmpint64 (int64 n1, CompareOperator cmp, int64 n2);
+
 delegate bool Condition ();
 
 void wait_for (owned Condition done) {
     var until = get_monotonic_time () + 10 * TimeSpan.SECOND;
     while (!done ()) {
-        assert (get_monotonic_time () < until);
+        assert_cmpint64 (get_monotonic_time (), CompareOperator.LT, until);
         if (!MainContext.default ().iteration (false)) {
             Thread.usleep (1000);
         }
@@ -159,17 +162,17 @@ void serve_system_services () {
 }
 
 void test_hostnames () {
-    assert (Utils.gen_hostname ("Kim's Laptop") == "Kims-Laptop");
-    assert (Utils.gen_hostname ("  42 is   the answer-2  ") == "-is-the-answer-2-");
-    assert (Utils.gen_hostname ("Zoë") == "Zoe");
-    assert (Utils.gen_hostname ("123 !!") == "-");
-    assert (Utils.gen_hostname ("") == "");
+    assert_cmpstr (Utils.gen_hostname ("Kim's Laptop"), CompareOperator.EQ, "Kims-Laptop");
+    assert_cmpstr (Utils.gen_hostname ("  42 is   the answer-2  "), CompareOperator.EQ, "-is-the-answer-2-");
+    assert_cmpstr (Utils.gen_hostname ("Zoë"), CompareOperator.EQ, "Zoe");
+    assert_cmpstr (Utils.gen_hostname ("123 !!"), CompareOperator.EQ, "-");
+    assert_cmpstr (Utils.gen_hostname (""), CompareOperator.EQ, "");
 }
 
 string names (Installer.AccountsService.KeyboardLayout[] layouts) {
     var joined = "";
     foreach (unowned var layout in layouts) {
-        assert (layout.backend == "xkb");
+        assert_cmpstr (layout.backend, CompareOperator.EQ, "xkb");
         joined += layout.name + ";";
     }
     return joined;
@@ -178,42 +181,43 @@ string names (Installer.AccountsService.KeyboardLayout[] layouts) {
 /* A layout that cannot type Latin letters brings the US one along, for the user name and password */
 void test_layouts () {
     var german = new InitialSetup.KeyboardLayout ("de", "German");
-    assert (!german.has_variants ());
-    assert (german.to_gsd_variant ().print (false) == "[('xkb', 'de')]");
-    assert (names (german.to_accountsservice_array ()) == "de;");
+    assert_false (german.has_variants ());
+    assert_cmpstr (german.to_gsd_variant ().print (false), CompareOperator.EQ, "[('xkb', 'de')]");
+    assert_cmpstr (names (german.to_accountsservice_array ()), CompareOperator.EQ, "de;");
 
     var russian = new InitialSetup.KeyboardLayout ("ru", "Russian");
-    assert (russian.to_gsd_variant ().print (false) == "[('xkb', 'us'), ('xkb', 'ru')]");
-    assert (names (russian.to_accountsservice_array ()) == "us;ru;");
+    assert_cmpstr (russian.to_gsd_variant ().print (false), CompareOperator.EQ, "[('xkb', 'us'), ('xkb', 'ru')]");
+    assert_cmpstr (names (russian.to_accountsservice_array ()), CompareOperator.EQ, "us;ru;");
     russian.add_variant ("typewriter", "Russian (typewriter)");
     russian.add_variant ("phonetic", "Russian (phonetic)");
-    assert (russian.has_variants ());
+    assert_true (russian.has_variants ());
 
     // "Default" first, then by name
     var variants = russian.get_variants ();
     var first = (InitialSetup.KeyboardVariant) variants.get_item (0);
     var second = (InitialSetup.KeyboardVariant) variants.get_item (1);
-    assert (first.display_name == "Default" && second.name == "phonetic");
-    assert (names (first.to_accountsservice_array ()) == "us;ru;");
-    assert (second.to_gsd_variant ().print (false) == "[('xkb', 'us'), ('xkb', 'ru+phonetic')]");
-    assert (names (second.to_accountsservice_array ()) == "us;ru+phonetic;");
+    assert_cmpstr (first.display_name, CompareOperator.EQ, "Default");
+    assert_cmpstr (second.name, CompareOperator.EQ, "phonetic");
+    assert_cmpstr (names (first.to_accountsservice_array ()), CompareOperator.EQ, "us;ru;");
+    assert_cmpstr (second.to_gsd_variant ().print (false), CompareOperator.EQ, "[('xkb', 'us'), ('xkb', 'ru+phonetic')]");
+    assert_cmpstr (names (second.to_accountsservice_array ()), CompareOperator.EQ, "us;ru+phonetic;");
 
     german.add_variant ("neo", "German (Neo 2)");
     var neo = (InitialSetup.KeyboardVariant) german.get_variants ().get_item (1);
-    assert (neo.to_gsd_variant ().print (false) == "[('xkb', 'de+neo')]");
-    assert (names (neo.to_accountsservice_array ()) == "de+neo;");
+    assert_cmpstr (neo.to_gsd_variant ().print (false), CompareOperator.EQ, "[('xkb', 'de+neo')]");
+    assert_cmpstr (names (neo.to_accountsservice_array ()), CompareOperator.EQ, "de+neo;");
 }
 
 void test_locales () {
     var entries = LocaleHelper.get_lang_entries ();
-    assert (entries["en"].countries.length >= 4);
-    assert (entries["de"].countries.length >= 2);
-    assert (entries["de"].countries[0].get_full_code ().has_prefix ("de_"));
-    assert (entries["ast"].get_code () == "ast");
-    assert (LocaleHelper.get_main_country ("en") == "US");
-    assert (LocaleHelper.get_main_country ("sv") == "SE");
-    assert (LocaleHelper.get_main_country ("zh") == "CN");
-    assert (LocaleHelper.get_main_country ("eo") == null);
+    assert_cmpint (entries["en"].countries.length, CompareOperator.GE, 4);
+    assert_cmpint (entries["de"].countries.length, CompareOperator.GE, 2);
+    assert_true (entries["de"].countries[0].get_full_code ().has_prefix ("de_"));
+    assert_cmpstr (entries["ast"].get_code (), CompareOperator.EQ, "ast");
+    assert_cmpstr (LocaleHelper.get_main_country ("en"), CompareOperator.EQ, "US");
+    assert_cmpstr (LocaleHelper.get_main_country ("sv"), CompareOperator.EQ, "SE");
+    assert_cmpstr (LocaleHelper.get_main_country ("zh"), CompareOperator.EQ, "CN");
+    assert_null (LocaleHelper.get_main_country ("eo"));
 }
 
 void test_language_page () {
@@ -226,24 +230,27 @@ void test_language_page () {
 
     // The preferred languages come first, in their order
     var first = (Installer.LanguageView.LangRow) languages.get_row_at_index (0);
-    assert (first.preferred_row && first.lang_entry.get_code () == "en" && first.selected);
+    assert_true (first.preferred_row);
+    assert_cmpstr (first.lang_entry.get_code (), CompareOperator.EQ, "en");
+    assert_true (first.selected);
     var second = (Installer.LanguageView.LangRow) languages.get_row_at_index (1);
-    assert (second.lang_entry.get_code () == "zh");
+    assert_cmpstr (second.lang_entry.get_code (), CompareOperator.EQ, "zh");
 
     // Choosing without opening the countries takes the first one
     var select = button (view, "Select");
     select.clicked ();
-    assert (steps == 1);
-    assert (Configuration.get_default ().lang.has_prefix ("en_"));
+    assert_cmpint (steps, CompareOperator.EQ, 1);
+    assert_true (Configuration.get_default ().lang.has_prefix ("en_"));
 
     // Activating a language lists its countries with the usual one chosen
     first.activate ();
     var countries = (Gtk.ListBox) find_all (view, typeof (Gtk.ListBox))[1];
     var chosen = (Installer.LanguageView.CountryRow) countries.get_selected_row ();
-    assert (chosen.country_entry.alpha_2 == "US" && chosen.selected);
+    assert_cmpstr (chosen.country_entry.alpha_2, CompareOperator.EQ, "US");
+    assert_true (chosen.selected);
     button (view, "Select").clicked ();
-    assert (Configuration.get_default ().lang == "en_US");
-    assert (Configuration.get_default ().country == "US");
+    assert_cmpstr (Configuration.get_default ().lang, CompareOperator.EQ, "en_US");
+    assert_cmpstr (Configuration.get_default ().country, CompareOperator.EQ, "US");
     window.destroy ();
 }
 
@@ -263,21 +270,21 @@ void test_left_handed () {
             secondary = click;
         }
     }
-    assert (secondary != null);
+    assert_nonnull (secondary);
 
     foreach (var expected in new bool[] { true, false }) {
         secondary.pressed (1, 1, 1);
         wait_for (() => message_dialog () != null);
         message_dialog ().response (Gtk.ResponseType.ACCEPT);
-        assert (mouse.get_boolean ("left-handed") == expected);
-        assert (Configuration.get_default ().left_handed == expected);
+        assert_true (mouse.get_boolean ("left-handed") == expected);
+        assert_true (Configuration.get_default ().left_handed == expected);
     }
 
     // Keeping things as they are changes nothing
     secondary.pressed (1, 1, 1);
     wait_for (() => message_dialog () != null);
     message_dialog ().response (Gtk.ResponseType.CANCEL);
-    assert (!mouse.get_boolean ("left-handed"));
+    assert_false (mouse.get_boolean ("left-handed"));
     window.destroy ();
 }
 
@@ -297,20 +304,20 @@ void test_keyboard_page () {
         return row != null && ((Gtk.Label) row.get_child ()).label == "German…";
     });
     var select = button (view, "Select");
-    assert (select.sensitive);
+    assert_true (select.sensitive);
 
     // With variants to choose from, the first press shows them and the second goes on
     select.clicked ();
     settle ();
     select.clicked ();
-    assert (steps == 1);
-    assert (configuration.keyboard_layout.name == "de");
-    assert (settings.get_value ("sources").print (false) == "[('xkb', 'de')]");
+    assert_cmpint (steps, CompareOperator.EQ, 1);
+    assert_cmpstr (configuration.keyboard_layout.name, CompareOperator.EQ, "de");
+    assert_cmpstr (settings.get_value ("sources").print (false), CompareOperator.EQ, "[('xkb', 'de')]");
 
     var variants = (Gtk.ListBox) find_all (view, typeof (Gtk.ListBox))[1];
     variants.select_row (variants.get_row_at_index (1));
     var name = configuration.keyboard_variant.name;
-    assert (settings.get_value ("sources").print (false) == "[('xkb', 'de+%s')]".printf (name));
+    assert_cmpstr (settings.get_value ("sources").print (false), CompareOperator.EQ, "[('xkb', 'de+%s')]".printf (name));
     window.destroy ();
 }
 
@@ -320,15 +327,15 @@ void test_network_page () {
     var steps = 0;
     view.next_step.connect (() => steps++);
     button (view, "Skip").clicked ();
-    assert (steps == 1);
+    assert_cmpint (steps, CompareOperator.EQ, 1);
 
     // Coming online moves on by itself, once
     var monitor = NetworkMonitor.get_default ();
-    assert (monitor.get_network_available ());
+    assert_true (monitor.get_network_available ());
     monitor.network_changed (true);
     monitor.network_changed (true);
-    assert (steps == 2);
-    assert (button (view, "Next") != null);
+    assert_cmpint (steps, CompareOperator.EQ, 2);
+    assert_nonnull (button (view, "Next"));
     window.destroy ();
 }
 
@@ -337,10 +344,10 @@ void test_secure_boot_page () {
     var window = show (view);
     var steps = 0;
     view.next_step.connect (() => steps++);
-    assert (has_text (view, "universalblue"));
-    assert (has_text (view, "Enroll MOK"));
+    assert_true (has_text (view, "universalblue"));
+    assert_true (has_text (view, "Enroll MOK"));
     button (view, "Next").clicked ();
-    assert (steps == 1);
+    assert_cmpint (steps, CompareOperator.EQ, 1);
     window.destroy ();
 }
 
@@ -354,42 +361,49 @@ void test_account_form () {
     var device = field (view, "Device name");
     var finish = button (view, "Finish Setup");
     wait_for (() => device.sensitive);
-    assert (device.text == "Kim’s Laptop");
-    assert (!finish.sensitive && !confirm.sensitive);
+    assert_cmpstr (device.text, CompareOperator.EQ, "Kim’s Laptop");
+    assert_false (finish.sensitive);
+    assert_false (confirm.sensitive);
 
     name.text = "Zoë de la 2nd-Cruz!";
-    assert (username.text == "zoedela2nd-cruz");
-    assert (username.is_valid);
+    assert_cmpstr (username.text, CompareOperator.EQ, "zoedela2nd-cruz");
+    assert_true (username.is_valid);
 
     username.text = "Has Space";
-    assert (!username.is_valid && has_text (view, "A username must only contain"));
+    assert_false (username.is_valid);
+    assert_true (has_text (view, "A username must only contain"));
     username.text = "root";
-    assert (!username.is_valid && has_text (view, "already taken"));
+    assert_false (username.is_valid);
+    assert_true (has_text (view, "already taken"));
     username.text = "";
-    assert (!username.is_valid);
+    assert_false (username.is_valid);
     username.text = "kimexample";
 
     password.text = "a";
-    assert (confirm.sensitive);
+    assert_true (confirm.sensitive);
     var strength = (Gtk.LevelBar) find_all (view, typeof (Gtk.LevelBar))[0];
-    assert (strength.value == 0);
+    assert_cmpfloat (strength.value, CompareOperator.EQ, 0);
     password.text = "tangled-Orbit-93-quartz";
     // The bar shows libpwquality's own score (nothing where it cannot judge, as without its dictionary)
     void* problem;
     var score = new PasswordQuality.Settings ().check (password.text, null, null, out problem);
-    assert (strength.value == int.max (score, 0));
+    assert_cmpfloat (strength.value, CompareOperator.EQ, int.max (score, 0));
     confirm.text = "tangled";
-    assert (has_text (view, "Passwords do not match") && !finish.sensitive);
+    assert_true (has_text (view, "Passwords do not match"));
+    assert_false (finish.sensitive);
     confirm.text = password.text;
-    assert (finish.sensitive && window.default_widget == finish);
+    assert_true (finish.sensitive);
+    assert_true (window.default_widget == finish);
 
     device.text = "!!!";
-    assert (!finish.sensitive);
+    assert_false (finish.sensitive);
     device.text = "Den PC";
-    assert (finish.sensitive);
+    assert_true (finish.sensitive);
 
     password.text = "";
-    assert (confirm.text == "" && !confirm.sensitive && !finish.sensitive);
+    assert_cmpstr (confirm.text, CompareOperator.EQ, "");
+    assert_false (confirm.sensitive);
+    assert_false (finish.sensitive);
     window.destroy ();
 }
 
@@ -440,25 +454,27 @@ void test_create_account () {
 
     // The first try finds no way to encrypt: nothing goes on without being asked
     wait_for (() => message_dialog () != null);
-    assert (has_text (message_dialog (), "can’t be encrypted"));
-    assert (pretty_name == "Den PC" && static_name == "Den-PC");
+    assert_true (has_text (message_dialog (), "can’t be encrypted"));
+    assert_cmpstr (pretty_name, CompareOperator.EQ, "Den PC");
+    assert_cmpstr (static_name, CompareOperator.EQ, "Den-PC");
     var first = request (1);
-    assert (first.get_string_member ("userName") == "kimexample");
-    assert (first.get_string_member ("realName") == "Kim Example");
-    assert (first.get_string_member ("password") == "tangled-Orbit-93-quartz");
-    assert (first.get_array_member ("keyboardLayouts").get_string_element (1) == "ru");
-    assert (first.get_boolean_member ("leftHanded"));
-    assert (!first.get_boolean_member ("allowUnencrypted"));
+    assert_cmpstr (first.get_string_member ("userName"), CompareOperator.EQ, "kimexample");
+    assert_cmpstr (first.get_string_member ("realName"), CompareOperator.EQ, "Kim Example");
+    assert_cmpstr (first.get_string_member ("password"), CompareOperator.EQ, "tangled-Orbit-93-quartz");
+    assert_cmpstr (first.get_array_member ("keyboardLayouts").get_string_element (1), CompareOperator.EQ, "ru");
+    assert_true (first.get_boolean_member ("leftHanded"));
+    assert_false (first.get_boolean_member ("allowUnencrypted"));
     // The password travels on standard input only
-    assert (slurp ("arguments").strip () == "/usr/libexec/oculus-initial-setup-apply");
+    assert_cmpstr (slurp ("arguments").strip (), CompareOperator.EQ, "/usr/libexec/oculus-initial-setup-apply");
 
     var finish = button (view, "Finish Setup");
     var content = field (view, "Full Name");
-    assert (!content.is_sensitive ());
+    assert_false (content.is_sensitive ());
     message_dialog ().response (Gtk.ResponseType.ACCEPT);
     wait_for (() => content.is_sensitive ());
-    assert (request (2).get_boolean_member ("allowUnencrypted"));
-    assert (message_dialog () == null && !finish.sensitive);
+    assert_true (request (2).get_boolean_member ("allowUnencrypted"));
+    assert_null (message_dialog ());
+    assert_false (finish.sensitive);
     window.destroy ();
 }
 
@@ -473,7 +489,7 @@ void test_create_account_failures () {
     message_dialog ().response (Gtk.ResponseType.CANCEL);
     var name = field (view, "Full Name");
     wait_for (() => name.is_sensitive ());
-    assert (slurp ("count").strip () == "1");
+    assert_cmpstr (slurp ("count").strip (), CompareOperator.EQ, "1");
 
     // Any other failure is shown with the helper's words
     try {
@@ -484,7 +500,7 @@ void test_create_account_failures () {
     field (view, "Device name").text = "Den PC 2";
     button (view, "Finish Setup").clicked ();
     wait_for (() => message_dialog () != null);
-    assert (has_text (message_dialog (), "Creating an account for “kimexample” failed"));
+    assert_true (has_text (message_dialog (), "Creating an account for “kimexample” failed"));
     message_dialog ().response (Gtk.ResponseType.CLOSE);
     FileUtils.unlink (Path.build_filename (work_dir, "fail"));
 
@@ -494,8 +510,8 @@ void test_create_account_failures () {
     field (view, "Device name").text = "Den PC 3";
     button (view, "Finish Setup").clicked ();
     wait_for (() => message_dialog () != null);
-    assert (has_text (message_dialog (), "Couldn't get permission"));
-    assert (slurp ("count") == "");
+    assert_true (has_text (message_dialog (), "Couldn't get permission"));
+    assert_cmpstr (slurp ("count"), CompareOperator.EQ, "");
     message_dialog ().response (Gtk.ResponseType.CLOSE);
     polkit_allows = true;
     window.destroy ();
