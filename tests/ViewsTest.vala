@@ -86,6 +86,14 @@ Granite.MessageDialog? message_dialog () {
     return null;
 }
 
+string work_dir;
+
+/* The page a case looks at, and its window: made by the fixtures below */
+Adw.NavigationPage page;
+Gtk.Window window;
+
+const string[] WORK_FILES = { "arguments", "count", "fail", "request-1", "request-2" };
+
 /* The fake system services. They live on their own thread because polkit is asked synchronously. */
 
 public struct AuthoritySubject {
@@ -221,8 +229,7 @@ void test_locales () {
 }
 
 void test_language_page () {
-    var view = new Installer.LanguageView ();
-    var window = show (view);
+    var view = (Installer.LanguageView) page;
     var steps = 0;
     view.next_step.connect (() => steps++);
     var lists = find_all (view, typeof (Gtk.ListBox));
@@ -251,13 +258,11 @@ void test_language_page () {
     button (view, "Select").clicked ();
     assert_cmpstr (Configuration.get_default ().lang, CompareOperator.EQ, "en_US");
     assert_cmpstr (Configuration.get_default ().country, CompareOperator.EQ, "US");
-    window.destroy ();
 }
 
 /* A right click on "Select" offers to swap the mouse buttons */
 void test_left_handed () {
-    var view = new Installer.LanguageView ();
-    var window = show (view);
+    var view = (Installer.LanguageView) page;
     var select = button (view, "Select");
     var mouse = new Settings ("org.gnome.desktop.peripherals.mouse");
     mouse.set_boolean ("left-handed", false);
@@ -285,14 +290,11 @@ void test_left_handed () {
     wait_for (() => message_dialog () != null);
     message_dialog ().response (Gtk.ResponseType.CANCEL);
     assert_false (mouse.get_boolean ("left-handed"));
-    window.destroy ();
 }
 
 void test_keyboard_page () {
     unowned var configuration = Configuration.get_default ();
-    configuration.country = "DE";
-    var view = new KeyboardLayoutView ();
-    var window = show (view);
+    var view = (KeyboardLayoutView) page;
     var settings = new Settings ("org.gnome.desktop.input-sources");
     var steps = 0;
     view.next_step.connect (() => steps++);
@@ -318,12 +320,10 @@ void test_keyboard_page () {
     variants.select_row (variants.get_row_at_index (1));
     var name = configuration.keyboard_variant.name;
     assert_cmpstr (settings.get_value ("sources").print (false), CompareOperator.EQ, "[('xkb', 'de+%s')]".printf (name));
-    window.destroy ();
 }
 
 void test_network_page () {
-    var view = new Installer.NetworkView ();
-    var window = show (view);
+    var view = (Installer.NetworkView) page;
     var steps = 0;
     view.next_step.connect (() => steps++);
     button (view, "Skip").clicked ();
@@ -336,24 +336,20 @@ void test_network_page () {
     monitor.network_changed (true);
     assert_cmpint (steps, CompareOperator.EQ, 2);
     assert_nonnull (button (view, "Next"));
-    window.destroy ();
 }
 
 void test_secure_boot_page () {
-    var view = new Installer.NvidiaView ();
-    var window = show (view);
+    var view = (Installer.NvidiaView) page;
     var steps = 0;
     view.next_step.connect (() => steps++);
     assert_true (has_text (view, "universalblue"));
     assert_true (has_text (view, "Enroll MOK"));
     button (view, "Next").clicked ();
     assert_cmpint (steps, CompareOperator.EQ, 1);
-    window.destroy ();
 }
 
 void test_account_form () {
-    var view = new Installer.AccountView ();
-    var window = show (view);
+    var view = (Installer.AccountView) page;
     var name = field (view, "Full Name");
     var username = (Granite.ValidatedEntry) field (view, "Username");
     var password = field (view, "Choose a Password");
@@ -404,21 +400,6 @@ void test_account_form () {
     assert_cmpstr (confirm.text, CompareOperator.EQ, "");
     assert_false (confirm.sensitive);
     assert_false (finish.sensitive);
-    window.destroy ();
-}
-
-string work_dir;
-
-Installer.AccountView filled_account (out Gtk.Window window) {
-    var view = new Installer.AccountView ();
-    window = show (view);
-    var device = field (view, "Device name");
-    wait_for (() => device.sensitive);
-    field (view, "Full Name").text = "Kim Example";
-    field (view, "Choose a Password").text = "tangled-Orbit-93-quartz";
-    field (view, "Confirm Password").text = "tangled-Orbit-93-quartz";
-    device.text = "Den PC";
-    return view;
 }
 
 string slurp (string name) {
@@ -442,14 +423,9 @@ Json.Object request (int number) {
 }
 
 void test_create_account () {
-    var configuration = Configuration.get_default ();
-    configuration.lang = "de_DE";
-    configuration.keyboard_layout = new InitialSetup.KeyboardLayout ("ru", "Russian");
-    configuration.keyboard_variant = null;
-    configuration.left_handed = true;
+    Configuration.get_default ().left_handed = true;
 
-    Gtk.Window window;
-    var view = filled_account (out window);
+    var view = (Installer.AccountView) page;
     button (view, "Finish Setup").clicked ();
 
     // The first try finds no way to encrypt: nothing goes on without being asked
@@ -475,12 +451,10 @@ void test_create_account () {
     assert_true (request (2).get_boolean_member ("allowUnencrypted"));
     assert_null (message_dialog ());
     assert_false (finish.sensitive);
-    window.destroy ();
 }
 
 void test_create_account_failures () {
-    Gtk.Window window;
-    var view = filled_account (out window);
+    var view = (Installer.AccountView) page;
 
     // Going back from the warning creates nothing more
     FileUtils.unlink (Path.build_filename (work_dir, "count"));
@@ -514,7 +488,79 @@ void test_create_account_failures () {
     assert_cmpstr (slurp ("count"), CompareOperator.EQ, "");
     message_dialog ().response (Gtk.ResponseType.CLOSE);
     polkit_allows = true;
-    window.destroy ();
+}
+
+/* Each case starts with nothing chosen, the settings and services as at first and no earlier run of the helper */
+void reset () {
+    var configuration = Configuration.get_default ();
+    configuration.lang = null;
+    configuration.country = null;
+    configuration.keyboard_layout = null;
+    configuration.keyboard_variant = null;
+    configuration.left_handed = false;
+    new Settings ("org.gnome.desktop.peripherals.mouse").reset ("left-handed");
+    new Settings ("org.gnome.desktop.input-sources").reset ("sources");
+    polkit_allows = true;
+    pretty_name = "Kim’s Laptop";
+    static_name = "kims-laptop";
+    foreach (unowned var file in WORK_FILES) {
+        FileUtils.unlink (Path.build_filename (work_dir, file));
+    }
+}
+
+void open_page (Adw.NavigationPage made) {
+    page = made;
+    window = show (page);
+}
+
+void set_up_language (void* fixture) {
+    reset ();
+    open_page (new Installer.LanguageView ());
+}
+
+void set_up_keyboard (void* fixture) {
+    reset ();
+    Configuration.get_default ().country = "DE";
+    open_page (new KeyboardLayoutView ());
+}
+
+void set_up_network (void* fixture) {
+    reset ();
+    open_page (new Installer.NetworkView ());
+}
+
+void set_up_secure_boot (void* fixture) {
+    reset ();
+    open_page (new Installer.NvidiaView ());
+}
+
+void set_up_account (void* fixture) {
+    reset ();
+    open_page (new Installer.AccountView ());
+}
+
+void set_up_filled_account (void* fixture) {
+    set_up_account (fixture);
+    // Chosen on the pages before this one
+    unowned var configuration = Configuration.get_default ();
+    configuration.lang = "de_DE";
+    configuration.keyboard_layout = new InitialSetup.KeyboardLayout ("ru", "Russian");
+    var device = field (page, "Device name");
+    wait_for (() => device.sensitive);
+    field (page, "Full Name").text = "Kim Example";
+    field (page, "Choose a Password").text = "tangled-Orbit-93-quartz";
+    field (page, "Confirm Password").text = "tangled-Orbit-93-quartz";
+    device.text = "Den PC";
+}
+
+void tear_down (void* fixture) {
+    var toplevels = Gtk.Window.list_toplevels ();
+    foreach (unowned var toplevel in toplevels) {
+        ((Gtk.Window) toplevel).destroy ();
+    }
+    window = null;
+    page = null;
+    reset ();
 }
 
 public int main (string[] args) {
@@ -543,22 +589,32 @@ exit 0
     Environment.set_variable ("GIO_USE_NETWORK_MONITOR", "base", true);
     Environment.set_variable ("GDK_DEBUG", "no-portals", true);
     Environment.set_variable ("ADW_DISABLE_PORTAL", "1", true);
-    var session = Environment.get_variable ("DBUS_SESSION_BUS_ADDRESS");
-    if (session == null) {
+    if (Environment.find_program_in_path ("dbus-daemon") == null) {
         return 77;
     }
+    // A bus of the test's own, up before GTK. It forgets the display, so keep that
+    var x11 = Environment.get_variable ("DISPLAY");
+    var wayland = Environment.get_variable ("WAYLAND_DISPLAY");
+    var test_bus = new TestDBus (TestDBusFlags.NONE);
+    test_bus.add_service_dir ("/usr/share/dbus-1/services"); // as any session bus has
+    test_bus.up ();
     // Stand-ins only: the machine's own services are never asked
-    Environment.set_variable ("DBUS_SYSTEM_BUS_ADDRESS", session, true);
+    Environment.set_variable ("DBUS_SYSTEM_BUS_ADDRESS", test_bus.get_bus_address (), true);
+    if (x11 != null) {
+        Environment.set_variable ("DISPLAY", x11, true);
+    }
+    if (wayland != null) {
+        Environment.set_variable ("WAYLAND_DISPLAY", wayland, true);
+    }
 
     Test.init (ref args);
     Log.set_always_fatal (LogLevelFlags.LEVEL_ERROR | LogLevelFlags.LEVEL_CRITICAL);
     if (!Gtk.init_check ()) {
+        test_bus.stop ();
         return 77;
     }
     Adw.init ();
     Granite.init ();
-    pretty_name = "Kim’s Laptop";
-    static_name = "kims-laptop";
     serve_system_services ();
 
     // The account page quits the application when it is done
@@ -572,19 +628,30 @@ exit 0
     Test.add_func ("/utils/hostname", test_hostnames);
     Test.add_func ("/keyboard/layouts", test_layouts);
     Test.add_func ("/locale/languages", test_locales);
-    Test.add_func ("/views/language", test_language_page);
-    Test.add_func ("/views/left-handed", test_left_handed);
-    Test.add_func ("/views/keyboard", test_keyboard_page);
-    Test.add_func ("/views/network", test_network_page);
-    Test.add_func ("/views/secure-boot", test_secure_boot_page);
-    Test.add_func ("/account/form", test_account_form);
-    Test.add_func ("/account/create", test_create_account);
-    Test.add_func ("/account/failures", test_create_account_failures);
+    var views = new TestSuite ("views");
+    views.add (new TestCase ("language", set_up_language, (fixture) => test_language_page (), tear_down));
+    views.add (new TestCase ("left-handed", set_up_language, (fixture) => test_left_handed (), tear_down));
+    views.add (new TestCase ("keyboard", set_up_keyboard, (fixture) => test_keyboard_page (), tear_down));
+    views.add (new TestCase ("network", set_up_network, (fixture) => test_network_page (), tear_down));
+    views.add (new TestCase ("secure-boot", set_up_secure_boot, (fixture) => test_secure_boot_page (), tear_down));
+    TestSuite.get_root ().add_suite ((owned) views);
+    var account = new TestSuite ("account");
+    account.add (new TestCase ("form", set_up_account, (fixture) => test_account_form (), tear_down));
+    account.add (new TestCase ("create", set_up_filled_account, (fixture) => test_create_account (), tear_down));
+    account.add (new TestCase ("failures", set_up_filled_account, (fixture) => test_create_account_failures (),
+                               tear_down));
+    TestSuite.get_root ().add_suite ((owned) account);
     var result = Test.run ();
 
-    foreach (var file in new string[] { "pkexec", "arguments", "count", "request-1", "request-2" }) {
-        FileUtils.unlink (Path.build_filename (work_dir, file));
+    // The private bus goes away with the test: that must not end it first
+    try {
+        Bus.get_sync (BusType.SESSION).exit_on_close = false;
+        Bus.get_sync (BusType.SYSTEM).exit_on_close = false;
+    } catch (IOError e) {
+        error (e.message);
     }
+    test_bus.stop ();
+    FileUtils.unlink (Path.build_filename (work_dir, "pkexec"));
     DirUtils.remove (work_dir);
     return result;
 }

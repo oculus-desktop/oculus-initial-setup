@@ -10,8 +10,7 @@ views = executable('test-views', 'ViewsTest.vala', program_sources, config_file,
     build_by_default: false,
 )
 
-# A bus of the test's own, on which it plays hostnamed and polkit
-dbus_run_session = find_program('dbus-run-session', required: false)
-if dbus_run_session.found()
-    test('views', dbus_run_session, args: ['--', views], timeout: 90)
+# The test starts a bus of its own, on which it plays hostnamed and polkit
+if find_program('dbus-daemon', required: false).found()
+    test('views', views, timeout: 90)
 endif
