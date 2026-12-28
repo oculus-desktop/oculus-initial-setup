@@ -1,7 +1,7 @@
 # Oculus Initial Setup
 
-First-boot setup for [Oculus Desktop](https://oculusdesktop.com/), a downstream fork of
-[elementary/initial-setup](https://github.com/elementary/initial-setup) (`main`). Pages: language, keyboard layout,
+First-boot setup for [Oculus Desktop](https://oculusdesktop.com/), which originated as
+[elementary/initial-setup](https://github.com/elementary/initial-setup), has been heavily modified and is now maintained by Oculus. Pages: language, keyboard layout,
 network, device name and user account. Accounts are created with **systemd-homed** (`homectl create`, encrypted LUKS home;
 an unencrypted subvolume/directory only after the user confirms) by the root helper `oculus-initial-setup-apply`, started through pkexec
 (polkit action `com.oculusdesktop.initial-setup.apply`); it also writes the locale and keyboard defaults and the
