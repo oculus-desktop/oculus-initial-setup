@@ -37,7 +37,7 @@ public class Installer.NetworkView : AbstractInstallerView {
             wrap = true,
             xalign = 0
         };
-        details_label.add_css_class (Granite.STYLE_CLASS_H3_LABEL);
+        details_label.add_css_class ("title-3");
 
         var wireless_row = new ListRow (
             ///Translators: for RTL languages, the UI is flipped
@@ -70,7 +70,7 @@ public class Installer.NetworkView : AbstractInstallerView {
         };
 
         skip_button = new Gtk.Button.with_label (_("Skip"));
-        skip_button.add_css_class (Granite.STYLE_CLASS_SUGGESTED_ACTION);
+        skip_button.add_css_class ("suggested-action");
 
         action_area.append (back_button);
         action_area.append (skip_button);
@@ -95,8 +95,8 @@ public class Installer.NetworkView : AbstractInstallerView {
             var image = new Gtk.Image.from_icon_name (icon_name) {
                 valign = Gtk.Align.START
             };
-            image.add_css_class (Granite.STYLE_CLASS_LARGE_ICONS);
-            image.add_css_class (Granite.STYLE_CLASS_ACCENT);
+            image.add_css_class ("large-icons");
+            image.add_css_class ("accent");
             image.add_css_class (color);
 
             var description_label = new Gtk.Label (description) {
