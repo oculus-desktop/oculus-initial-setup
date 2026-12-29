@@ -68,7 +68,7 @@ public class Installer.NvidiaView : AbstractInstallerView {
             wrap = true,
             xalign = 0
         };
-        details_label.add_css_class (Granite.STYLE_CLASS_H3_LABEL);
+        details_label.add_css_class ("title-3");
 
         var steps_label = new Gtk.Label (
             _("After you restart, a blue screen appears. Choose “Enroll MOK”, then “Continue”, enter the password below, and choose “Reboot”.")
@@ -84,7 +84,7 @@ public class Installer.NvidiaView : AbstractInstallerView {
             selectable = true,
             halign = Gtk.Align.START
         };
-        password_label.add_css_class (Granite.STYLE_CLASS_H2_LABEL);
+        password_label.add_css_class ("title-2");
 
         var skip_label = new Gtk.Label (
             _("You can skip this and approve it later in System Settings. Until then, the computer works, but without the drivers for this hardware.")
@@ -94,7 +94,7 @@ public class Installer.NvidiaView : AbstractInstallerView {
             wrap = true,
             xalign = 0
         };
-        skip_label.add_css_class (Granite.STYLE_CLASS_DIM_LABEL);
+        skip_label.add_css_class ("dim-label");
 
         var box = new Gtk.Box (Gtk.Orientation.VERTICAL, 18) {
             valign = Gtk.Align.CENTER,
@@ -115,7 +115,7 @@ public class Installer.NvidiaView : AbstractInstallerView {
         };
 
         var next_button = new Gtk.Button.with_label (_("Next"));
-        next_button.add_css_class (Granite.STYLE_CLASS_SUGGESTED_ACTION);
+        next_button.add_css_class ("suggested-action");
 
         action_area.append (back_button);
         action_area.append (next_button);

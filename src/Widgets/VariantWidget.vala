@@ -45,7 +45,7 @@ public class VariantWidget : Gtk.Frame {
             margin_bottom = 6,
             margin_start = 6
         };
-        back_button.add_css_class (Granite.STYLE_CLASS_BACK_BUTTON);
+        back_button.add_css_class ("back-button");
 
         var variant_title = new Gtk.Label ("") {
             hexpand = true,
@@ -55,7 +55,7 @@ public class VariantWidget : Gtk.Frame {
             mnemonic_widget = variant_listbox,
             wrap = true
         };
-        variant_title.add_css_class (Granite.STYLE_CLASS_H4_LABEL);
+        variant_title.add_css_class ("title-4");
 
         var header_box = new Gtk.CenterBox () {
             start_widget = back_button,
@@ -64,7 +64,7 @@ public class VariantWidget : Gtk.Frame {
         };
 
         variant_box = new Gtk.Box (VERTICAL, 0);
-        variant_box.add_css_class (Granite.STYLE_CLASS_VIEW);
+        variant_box.add_css_class ("view");
         variant_box.append (header_box);
         variant_box.append (new Gtk.Separator (HORIZONTAL));
         variant_box.append (variant_scrolled);

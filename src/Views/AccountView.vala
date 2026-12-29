@@ -48,10 +48,10 @@ public class Installer.AccountView : AbstractInstallerView {
         };
 
         username_error_revealer = new ErrorRevealer (".");
-        username_error_revealer.label_widget.add_css_class (Granite.STYLE_CLASS_ERROR);
+        username_error_revealer.label_widget.add_css_class ("error");
 
         pw_error_revealer = new ErrorRevealer (".");
-        pw_error_revealer.label_widget.add_css_class (Granite.STYLE_CLASS_WARNING);
+        pw_error_revealer.label_widget.add_css_class ("warning");
 
         pw_entry = new ValidatedEntry () {
             input_purpose = PASSWORD,
@@ -82,7 +82,7 @@ public class Installer.AccountView : AbstractInstallerView {
         };
 
         confirm_entry_revealer = new ErrorRevealer (".");
-        confirm_entry_revealer.label_widget.add_css_class (Granite.STYLE_CLASS_ERROR);
+        confirm_entry_revealer.label_widget.add_css_class ("error");
 
         hostname_entry = new Granite.ValidatedEntry () {
             activates_default = true,
@@ -104,7 +104,7 @@ public class Installer.AccountView : AbstractInstallerView {
             } catch (Error e) {
                 hostname_entry.secondary_icon_name = "dialog-error-symbolic";
                 hostname_entry.secondary_icon_tooltip_text = _("Unable to setup Hostname interface: %s").printf (e.message);
-                hostname_entry.add_css_class (Granite.STYLE_CLASS_ERROR);
+                hostname_entry.add_css_class ("error");
                 critical (e.message);
             }
         });
@@ -142,7 +142,7 @@ public class Installer.AccountView : AbstractInstallerView {
             receives_default = true,
             sensitive = false
         };
-        finish_button.add_css_class (Granite.STYLE_CLASS_SUGGESTED_ACTION);
+        finish_button.add_css_class ("suggested-action");
 
         action_area.append (back_button);
         action_area.append (finish_button);
@@ -567,7 +567,7 @@ public class Installer.AccountView : AbstractInstallerView {
                 wrap = true,
                 xalign = 1
             };
-            label_widget.add_css_class (Granite.STYLE_CLASS_SMALL_LABEL);
+            label_widget.add_css_class ("small-label");
 
             var revealer = new Gtk.Revealer () {
                 child = label_widget,

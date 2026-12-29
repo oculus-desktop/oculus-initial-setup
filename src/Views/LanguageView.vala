@@ -105,7 +105,7 @@ public class Installer.LanguageView : AbstractInstallerView {
             width_request = 86,
             sensitive = false
         };
-        next_button.add_css_class (Granite.STYLE_CLASS_SUGGESTED_ACTION);
+        next_button.add_css_class ("suggested-action");
 
         action_area.append (next_button);
 
@@ -278,7 +278,7 @@ public class Installer.LanguageView : AbstractInstallerView {
 
         var suggested_action_button = dialog.add_button (suggested_action_label, Gtk.ResponseType.ACCEPT);
         suggested_action_button.add_controller (suggested_button_click_gesture);
-        suggested_action_button.add_css_class (Granite.STYLE_CLASS_SUGGESTED_ACTION);
+        suggested_action_button.add_css_class ("suggested-action");
 
         suggested_button_click_gesture.pressed.connect (() => {
             suggested_action_button.activate ();
@@ -366,7 +366,7 @@ public class Installer.LanguageView : AbstractInstallerView {
                 ellipsize = Pango.EllipsizeMode.END,
                 xalign = 0
             };
-            label.add_css_class (Granite.STYLE_CLASS_H3_LABEL);
+            label.add_css_class ("title-3");
 
             var box = new Gtk.Box (Gtk.Orientation.HORIZONTAL, 6) {
                 margin_top = 6,
@@ -426,7 +426,7 @@ public class Installer.LanguageView : AbstractInstallerView {
                 ellipsize = Pango.EllipsizeMode.END,
                 xalign = 0
             };
-            label.add_css_class (Granite.STYLE_CLASS_H3_LABEL);
+            label.add_css_class ("title-3");
 
             var box = new Gtk.Box (Gtk.Orientation.HORIZONTAL, 6) {
                 margin_top = 6,

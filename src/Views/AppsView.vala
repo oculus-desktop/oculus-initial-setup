@@ -47,7 +47,7 @@ public class Installer.AppsView : AbstractInstallerView {
             wrap = true,
             xalign = 0
         };
-        details_label.add_css_class (Granite.STYLE_CLASS_H3_LABEL);
+        details_label.add_css_class ("title-3");
 
         progress_bar = new Gtk.ProgressBar () {
             show_text = true
